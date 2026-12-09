@@ -135,7 +135,7 @@ def shell(title, desc, path, body, ld=None, depth=0, noindex=False):
 <main class="wrap" id="main">
 {body}
 </main>
-<footer><div class="wrap">{foot}{NAME} collects and sorts links from selected public autism sources. It does not independently verify or endorse them, and it does not give medical advice. Design based on the recommendations of Larnyo, Nutakor, Addai-Dansoh and Nkrumah (2024), <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Frontiers in Psychiatry 15:1441349<span class="vh"> (opens in a new tab)</span></a>.</div></footer>
+<footer><div class="wrap">{foot}{NAME} collects and sorts links from selected public autism sources. It does not independently verify or endorse them, and it does not give medical advice. Design by Dr. Ebenezer Larnyo, based on the recommendations of Larnyo, Nutakor, Addai-Dansoh and Nkrumah (2024), <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Frontiers in Psychiatry 15:1441349<span class="vh"> (opens in a new tab)</span></a>.</div></footer>
 {TOTOP}
 {MINI_JS}
 </body>
@@ -280,7 +280,7 @@ about = f"""<section class="heroplain"><h1>About {e(NAME)}</h1>
 <p class="lede">{e(NAME)} collects and sorts links from selected public autism sources into one calm, searchable place, for autistic people, caregivers and professionals.</p></section>
 <section class="card" style="margin-top:20px">
 <h2>Why it exists</h2>
-<p>A 2024 study of autism discussions on Reddit (Larnyo, Nutakor, Addai-Dansoh and Nkrumah, <em>Frontiers in Psychiatry</em> 15:1441349) found that people want reliable health information, support for diagnosis and caregiving, and a community that helps them feel understood. It recommended accessible digital platforms that bring this together. This site is a prototype of that idea. <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Read the article<span class="vh"> (opens in a new tab)</span></a>.</p>
+<p>A 2024 study of autism discussions on Reddit led by Dr. Ebenezer Larnyo (Larnyo, Nutakor, Addai-Dansoh and Nkrumah, <em>Frontiers in Psychiatry</em> 15:1441349) found that people want reliable health information, support for diagnosis and caregiving, and a community that helps them feel understood. It recommended accessible digital platforms that bring this together. This site is a prototype of that idea. <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Read the article<span class="vh"> (opens in a new tab)</span></a>.</p>
 {team_block}
 <h2>How the list is made</h2>
 <p>A program called SpectrumHubBot visits a short list of public pages from government health agencies, universities and nonprofits. It reads each page’s title and summary, sorts it into topics, removes duplicates and records the date it was checked. A person chooses which sources it may visit, and the project team sorts and tags them. Labels such as “Government” or “Nonprofit” say who runs a source. They are not a guarantee that the information is accurate or right for you.</p>
