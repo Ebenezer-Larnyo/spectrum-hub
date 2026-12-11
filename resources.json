@@ -3122,9 +3122,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "Click here to download the Autism Speaks 100 Day Kit for Young Children - a guide to support families in the days following a child's autism diagnosis",
   "checked": "2026-12-11"
  },
@@ -3238,9 +3236,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "Strategies for faith leaders and congregants to welcome autistic members and their families while reducing common barriers to worship.",
   "checked": "2026-12-11"
  },
@@ -3476,9 +3472,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "The Autism Family Caregivers Act was reintroduced in Congress to provide access to skills training for caregivers of young children with autism or other developmental disabilities or delays.",
   "checked": "2026-12-11"
  },
@@ -3671,9 +3665,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "Learn about the early signs of autism spectrum disorder including signs of autism in babies, signs of autism in toddlers, when autism is diagnosed and more.",
   "checked": "2026-12-11"
  },
@@ -3711,9 +3703,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "Contact the Autism Response Team (ART). ART can answer your questions, connect you with tools & resources, and help you find autism services in your community",
   "checked": "2026-12-11"
  },
@@ -4090,144 +4080,6 @@
   "checked": "2026-12-11"
  },
  {
-  "title": "Redefining Strength: Black Fatherhood and Neurodivergent Brilliance - Autism in Black Inc",
-  "url": "https://www.autisminblack.org/podcast/redefining-strength-black-fatherhood-and-neurodivergent-brilliance",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "caregivers",
-   "advocacy"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by Dalbin Osorio, Executive Director of the Dyslexia Tutoring Program, social worker, educator, and father of two. With over a decade ",
-  "checked": "2026-12-11"
- },
- {
-  "title": "Together We Thrive: Building Support Systems for Black Disability Families - Autism in Black Inc",
-  "url": "https://www.autisminblack.org/podcast/together-we-thrive-building-support-systems-for-black-disability-families",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers"
-  ],
-  "cats": [
-   "caregivers",
-   "advocacy"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by Elise Horne, Co-Founder and Executive Director of Together We Thrive Disabilities Foundation, Inc. As a Black mother raising a chil",
-  "checked": "2026-12-11"
- },
- {
-  "title": "What Comes Next: Navigating Autism, School, and Support Systems - Autism in Black Inc",
-  "url": "https://www.autisminblack.org/podcast/what-comes-next-navigating-autism-school-and-support-systems",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "caregivers",
-   "diagnosis",
-   "signs"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by La Shona Johnson, an advocate, author, and social services professional with more than 25 years of experience supporting children a",
-  "checked": "2026-12-11"
- },
- {
-  "title": "Building Villages, Accepting Help, and Leading with Grace - Autism in Black Inc",
-  "url": "https://www.autisminblack.org/podcast/building-villages-accepting-help-and-leading-with-grace",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers"
-  ],
-  "cats": [
-   "caregivers",
-   "advocacy"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by Catina Jenkins, a dynamic TEDx speaker, autism advocate, and Founder and Principal Consultant of Catina Speaks. Catina helps organi",
-  "checked": "2026-12-11"
- },
- {
-  "title": "Rising Together—Inclusion, and the Power of Support - Autism in Black Inc",
-  "url": "https://www.autisminblack.org/podcast/rising-together-inclusion-and-the-power-of-support",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "caregivers",
-   "advocacy",
-   "daily"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by Mark Ingrassia, an educator, advocate, and parent coach with 37 years of experience supporting children and families—30 of those ye",
-  "checked": "2026-12-11"
- },
- {
-  "title": "Community Page",
-  "url": "https://www.autisminblack.org/membership",
-  "source": "Autism in Black",
-  "tier": "community",
-  "audience": [
-   "adults",
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "caregivers",
-   "advocacy"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [
-   "black"
-  ],
-  "summary": "Autism in black Community Sign Up",
-  "checked": "2026-12-11"
- },
- {
   "title": "Home",
   "url": "https://www.aut2know.co.za/",
   "source": "Autism South Africa",
@@ -4479,9 +4331,7 @@
   "regions": [
    "us"
   ],
-  "focus": [
-   "latino"
-  ],
+  "focus": [],
   "summary": "Take a look at our Podcasts! Trainings supported by the NM Public Education Department. Register for Upcoming Conferences! Take one of our Online Trainings! Recursos en Español. Explore a directory of",
   "checked": "2026-12-11"
  },
