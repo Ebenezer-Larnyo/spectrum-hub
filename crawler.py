@@ -106,11 +106,18 @@ def tags(table, text, title, floor, n):
 
 def crawl(src, max_pages, delay):
     seen, out, q = set(), [], deque(src["seeds"])
+    started, fetched = time.monotonic(), 0
+    max_fetch = src.get("max_fetch", max_pages * 3)  # pages requested, kept or not
+    budget = src.get("time_budget", 150)  # seconds per source, so one slow site cannot stall the daily run
     while q and len(out) < max_pages:
+        if fetched >= max_fetch or time.monotonic() - started > budget:
+            print(f"  stopped early ({fetched} pages fetched, {int(time.monotonic() - started)}s)")
+            break
         url = norm(q.popleft())
         if url in seen or not any(url.startswith(a) for a in src["allow"]) or not allowed(url):
             continue
         seen.add(url)
+        fetched += 1
         try:
             r = requests.get(url, headers={"User-Agent": UA}, timeout=15)
             time.sleep(delay)
