@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-11",
+ "total": 279,
+ "sources": {
+  "CDC": {
+   "pages": 40,
+   "robots": "ok"
+  },
+  "NIMH": {
+   "pages": 1,
+   "robots": "ok"
+  },
+  "NICHD": {
+   "pages": 15,
+   "robots": "ok"
+  },
+  "MedlinePlus": {
+   "pages": 1,
+   "robots": "ok"
+  },
+  "NHS": {
+   "pages": 8,
+   "robots": "ok"
+  },
+  "Autistic Self Advocacy Network": {
+   "pages": 25,
+   "robots": "ok"
+  },
+  "Autism Society of America": {
+   "pages": 60,
+   "robots": "ok"
+  },
+  "Autism Speaks": {
+   "pages": 40,
+   "robots": "ok"
+  },
+  "Autistic People of Color Fund": {
+   "pages": 2,
+   "robots": "ok"
+  },
+  "Autism in Black": {
+   "pages": 18,
+   "robots": "ok"
+  },
+  "Autism Awareness Care and Training": {
+   "pages": 0,
+   "robots": "robots.txt returned HTTP 500, skipped to be safe"
+  },
+  "Autism South Africa": {
+   "pages": 6,
+   "robots": "ok"
+  },
+  "Autism Western Cape": {
+   "pages": 3,
+   "robots": "ok"
+  },
+  "The Color of Autism Foundation": {
+   "pages": 1,
+   "robots": "ok"
+  },
+  "UNM Autism Portal (Indigenous and Spanish-language resources)": {
+   "pages": 1,
+   "robots": "ok"
+  },
+  "Seattle Children's Autism Blog": {
+   "pages": 60,
+   "robots": "ok"
+  }
+ },
+ "by_focus": {
+  "black": 21,
+  "latino": 0,
+  "asian": 4,
+  "indigenous": 3,
+  "minority": 3
+ }
+}
