@@ -44,17 +44,30 @@ def norm(u):
     return p._replace(query=q, path=p.path.rstrip("/") or "/").geturl()
 
 
+REPORT = {}  # source name -> notes for crawl_report.json
+
+
 def allowed(url):
     p = urlparse(url)
     base = f"{p.scheme}://{p.netloc}"
     if base not in _robots:
-        rp = robotparser.RobotFileParser(base + "/robots.txt")
+        rp, why = None, "robots.txt unreadable"
         try:
-            rp.read()
-        except Exception:
-            rp = None  # cannot read robots.txt: be conservative and skip the site
-        _robots[base] = rp
-    rp = _robots[base]
+            r = requests.get(base + "/robots.txt", headers={"User-Agent": UA}, timeout=15)
+            if r.status_code == 200:
+                rp = robotparser.RobotFileParser()
+                rp.parse(r.text.splitlines())
+                why = "ok"
+            elif r.status_code == 404:  # no robots.txt means no restrictions
+                rp = robotparser.RobotFileParser()
+                rp.parse([])
+                why = "no robots.txt (allowed)"
+            else:
+                why = f"robots.txt returned HTTP {r.status_code}, skipped to be safe"
+        except requests.RequestException as e:
+            why = f"robots.txt fetch failed ({type(e).__name__}), skipped to be safe"
+        _robots[base] = (rp, why)
+    rp, why = _robots[base]
     return bool(rp and rp.can_fetch(UA, url))
 
 
@@ -69,6 +82,20 @@ def extract(html):
     if not desc:
         desc = next((p.get_text(" ", strip=True) for p in soup.find_all("p") if len(p.get_text(strip=True)) >= 80), "")
     return " ".join(title.split()), " ".join(desc.split())[:240], text, soup
+
+
+FOCUS_RX = {  # which community a page names. Used on page title, URL and description (and on body text only for sources set to focus_match)
+    "black": r"\bblack\b|african[- ]american|afro[- ]|\bafrican\b",
+    "latino": r"\blatino|\blatina\b|\blatinx\b|\bhispanic|spanish[- ]speaking|en espa[ñn]ol",
+    "asian": r"\basian|\baapi\b|pacific islander|south asian|\bchinese\b|\bvietnamese\b|\bkorean\b|\bfilipino\b|\bhmong\b",
+    "indigenous": r"indigenous|native american|american indian|alaska native|first nations|\btribal\b|native hawaiian|aboriginal|torres strait|m[aā]ori",
+    "minority": r"racial and ethnic|ethnic minorit|minority communit|people of color|communities of color|\bbipoc\b|health disparit|racial disparit|underserved communit",
+}
+
+
+def page_focus(*texts):
+    blob = " ".join(texts).lower()
+    return [k for k, rx in FOCUS_RX.items() if re.search(rx, blob)]
 
 
 def tags(table, text, title, floor, n):
@@ -97,11 +124,16 @@ def crawl(src, max_pages, delay):
             q.append(urljoin(url, a["href"]))
         if text.lower().count("autis") < 2 or not title:
             continue  # keep the crawl on topic
+        by_page = page_focus(title, url, desc)
+        listed = list(src.get("focus", []))
+        if src.get("focus_match"):  # tag only pages whose own text names the community
+            listed = [f for f in listed if f in page_focus(title, url, desc, text)]
+        focus = sorted(set(listed) | set(by_page))
         out.append({
             "title": title, "url": url, "source": src["name"], "tier": src["tier"],
             "audience": sorted(set(src.get("audience", [])) | set(tags(AUD, text, title, 2, 3))) or ["adults", "caregivers"],
             "cats": tags(CATS, text, title, 3, 3) or src.get("cats", []),
-            "regions": src.get("regions", ["global"]), "focus": src.get("focus", []),
+            "regions": src.get("regions", ["global"]), "focus": focus,
             "summary": desc or text[:200], "checked": dt.date.today().isoformat(),
         })
         print("  +", title[:70])
@@ -119,12 +151,20 @@ def main():
     items, seen_t = [], set()
     for src in json.load(open(a.sources)):
         print(src["name"])
-        for it in crawl(src, a.max_pages or src.get("max_pages", 20), a.delay):
+        found = crawl(src, a.max_pages or src.get("max_pages", 20), a.delay)
+        for it in found:
             key = (it["source"], it["title"].lower())
             if key not in seen_t:
                 seen_t.add(key)
                 items.append(it)
+        base = "{0.scheme}://{0.netloc}".format(urlparse(src["seeds"][0]))
+        REPORT[src["name"]] = {"pages": len(found), "robots": _robots.get(base, (None, "not checked"))[1]}
+        if not found:
+            print("  0 pages:", REPORT[src["name"]]["robots"])
     json.dump(items, open(a.out, "w"), indent=1, ensure_ascii=False)
+    rep = {"date": dt.date.today().isoformat(), "total": len(items), "sources": REPORT,
+           "by_focus": {f: sum(1 for i in items if f in i["focus"]) for f in FOCUS_RX}}
+    json.dump(rep, open("crawl_report.json", "w"), indent=1, ensure_ascii=False)
     print(f"{len(items)} resources -> {a.out}")
     if a.inject:
         s = open(a.inject, encoding="utf-8").read()

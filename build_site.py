@@ -242,7 +242,7 @@ for fx, label in FOCUS.items():
                    'You can <a href="../index.html">search all resources</a> or tell us about a source at ' + f'<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>.</p></section>')
     body = (f'<section class="heroplain"><p><a href="index.html">All communities</a></p><h1>Autism resources for {e(label)}</h1>'
             f'<p class="lede">Links to organizations and information made by or for {e(label.lower())}, from selected public sources.</p></section>{listing}'
-            '<p style="margin-top:24px">The project team assigns community tags by hand, based on who runs or serves each source. They have not yet been reviewed by community advisors. '
+            '<p style="margin-top:24px">The project team assigns community tags by hand to sources made by or for a community, and the crawler also adds a tag to a single page when its title, web address or description names that community. Tags have not yet been reviewed by community advisors. '
             'Spectrum Hub does not independently verify or endorse these sources, and they are not clinically validated or medical advice.</p>')
     shell(f"Autism resources for {label} | {NAME}", f"Links to autism resources made by or for {label.lower()}, from selected public sources.", f"community/{fx}.html", body,
           crumbs([("Home", ""), ("Communities", "community/index.html"), (label, f"community/{fx}.html")]), 1, noindex=not rs)
@@ -251,7 +251,7 @@ for fx, label in FOCUS.items():
 rows_ = "".join(f'<li class="item"><h3><a href="{fx}.html">{e(lb)}</a></h3><p class="meta">{COUNTS[fx]} {"resource" if COUNTS[fx] == 1 else "resources"} tagged so far</p></li>' for fx, lb in FOCUS.items())
 comm_body = (f'<section class="heroplain"><h1>Resources by community</h1><p class="lede">Find links to autism resources made by or for specific communities.</p></section>'
     '<section class="card" style="margin-top:20px"><h2>How this works</h2>'
-    '<p>A community focus tag marks a source that is made by, or serves, a specific community. The project team assigns these tags by hand, based on who runs or serves each source. '
+    '<p>A community focus tag marks a source that is made by, or serves, a specific community. The project team assigns these tags by hand to sources made by or for a community, and the crawler also adds a tag to a single page when its title, web address or description names that community. '
     'They are new and still being added, and they have not yet been reviewed by community advisors, so please treat the list as a starting point and not a complete directory.</p>'
     '<p>Spectrum Hub collects and sorts links from selected public sources. It does not independently verify, review or endorse them, and they are not clinically validated.</p>'
     '<h2>Places we are adding sources for</h2><p>Ghana and South Africa are available as place filters on the <a href="../index.html">main search</a>. Where no source is specific to a place yet, the search says so and shows resources that apply anywhere.</p>'

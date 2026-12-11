@@ -16,7 +16,7 @@
    "signs",
    "diagnosis"
   ],
-  "max_pages": 25,
+  "max_pages": 40,
   "regions": [
    "us"
   ]
@@ -146,7 +146,7 @@
    "local",
    "caregivers"
   ],
-  "max_pages": 25,
+  "max_pages": 60,
   "regions": [
    "us"
   ]
@@ -167,7 +167,7 @@
    "caregivers",
    "local"
   ],
-  "max_pages": 25,
+  "max_pages": 40,
   "regions": [
    "us"
   ]
@@ -296,6 +296,84 @@
   "max_pages": 25,
   "regions": [
    "za"
+  ],
+  "focus": []
+ },
+ {
+  "name": "The Color of Autism Foundation",
+  "tier": "community",
+  "seeds": [
+   "https://www.thecolorofautism.org"
+  ],
+  "allow": [
+   "https://www.thecolorofautism.org",
+   "https://thecolorofautism.org"
+  ],
+  "audience": [
+   "adults",
+   "caregivers"
+  ],
+  "cats": [
+   "advocacy",
+   "caregivers",
+   "local"
+  ],
+  "max_pages": 25,
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "black",
+   "minority"
+  ]
+ },
+ {
+  "name": "UNM Autism Portal (Indigenous and Spanish-language resources)",
+  "tier": "academic",
+  "seeds": [
+   "https://cdd.health.unm.edu/autismportal/indigenous-resources",
+   "https://cdd.health.unm.edu/autismportal/"
+  ],
+  "allow": [
+   "https://cdd.health.unm.edu/autismportal"
+  ],
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "caregivers",
+   "daily"
+  ],
+  "max_pages": 60,
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "indigenous",
+   "latino"
+  ],
+  "focus_match": true
+ },
+ {
+  "name": "Seattle Children's Autism Blog",
+  "tier": "nonprofit",
+  "seeds": [
+   "https://www.seattlechildrens.org/clinics/autism-center/the-autism-blog/"
+  ],
+  "allow": [
+   "https://www.seattlechildrens.org/clinics/autism-center/the-autism-blog"
+  ],
+  "audience": [
+   "caregivers"
+  ],
+  "cats": [
+   "caregivers",
+   "daily"
+  ],
+  "max_pages": 60,
+  "regions": [
+   "us"
   ],
   "focus": []
  }
