@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "total": 279,
+ "total": 301,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -59,7 +59,7 @@
    "robots": "ok"
   },
   "UNM Autism Portal (Indigenous and Spanish-language resources)": {
-   "pages": 1,
+   "pages": 27,
    "robots": "ok"
   },
   "Seattle Children's Autism Blog": {
@@ -68,10 +68,10 @@
   }
  },
  "by_focus": {
-  "black": 21,
-  "latino": 0,
-  "asian": 4,
-  "indigenous": 3,
+  "black": 22,
+  "latino": 11,
+  "asian": 5,
+  "indigenous": 9,
   "minority": 3
  }
 }
