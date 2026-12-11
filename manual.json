@@ -17,5 +17,37 @@
   ],
   "focus": [],
   "summary": "A Ghana-based autism organization. Starter entry: its website could not be read automatically, so please visit it directly."
+ },
+ {
+  "title": "Meet Adriana and Adan M.",
+  "url": "https://www.autismspeaks.org/profile/meet-adriana-and-adan-m",
+  "source": "Autism Speaks",
+  "tier": "nonprofit",
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "latino"
+  ],
+  "cats": [
+   "caregivers"
+  ],
+  "summary": "A Hispanic family's story from Autism Speaks, with contact details for its bilingual Autism Response Team."
+ },
+ {
+  "title": "New in Autism Spectrum News: Facing stigma, finding support",
+  "url": "https://www.autismspeaks.org/news/new-autism-spectrum-news-facing-stigma-finding-support",
+  "source": "Autism Speaks",
+  "tier": "nonprofit",
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "latino"
+  ],
+  "cats": [
+   "caregivers"
+  ],
+  "summary": "A story about stigma and support for a Hispanic and Latino family, with Spanish-language resources."
  }
 ]

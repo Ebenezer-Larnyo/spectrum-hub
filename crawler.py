@@ -134,7 +134,8 @@ def crawl(src, max_pages, delay):
         by_page = page_focus(title, url, desc)
         listed = list(src.get("focus", []))
         if src.get("focus_match"):  # tag only pages whose own text names the community
-            listed = [f for f in listed if f in page_focus(title, url, desc, text)]
+            head = page_focus(title, url, desc)
+            listed = [f for f in listed if f in head or len(re.findall(FOCUS_RX[f], text.lower())) >= 3]
         focus = sorted(set(listed) | set(by_page))
         out.append({
             "title": title, "url": url, "source": src["name"], "tier": src["tier"],
@@ -170,9 +171,12 @@ def main():
             print("  0 pages:", REPORT[src["name"]]["robots"])
     mp = pathlib.Path(__file__).with_name("manual.json")
     if mp.exists():  # hand-listed starter entries for sites that block or cannot be crawled
-        have = {i["url"].rstrip("/") for i in items}
+        have = {i["url"].rstrip("/"): i for i in items}
         for m in json.load(open(mp, encoding="utf-8")):
-            if m["url"].rstrip("/") not in have:
+            hit = have.get(m["url"].rstrip("/"))
+            if hit:
+                hit["focus"] = sorted(set(hit["focus"]) | set(m.get("focus", [])))
+            else:
                 items.append({**{"audience": ["adults", "caregivers"], "cats": [], "regions": ["global"], "focus": [], "checked": "seed"}, **m})
     json.dump(items, open(a.out, "w"), indent=1, ensure_ascii=False)
     rep = {"date": dt.date.today().isoformat(), "total": len(items), "sources": REPORT,
