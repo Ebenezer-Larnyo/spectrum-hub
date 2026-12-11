@@ -86,7 +86,7 @@ def extract(html):
 
 FOCUS_RX = {  # which community a page names. Used on page title, URL and description (and on body text only for sources set to focus_match)
     "black": r"\bblack\b|african[- ]american|afro[- ]|\bafrican\b",
-    "latino": r"\blatino|\blatina\b|\blatinx\b|\bhispanic|\\bspanish\\b|espa[ñn]ol",
+    "latino": r"\blatino|\blatina\b|\blatinx\b|\bhispan|\bspanish\b|espa[ñn]ol",
     "asian": r"\basian|\baapi\b|pacific islander|south asian|\bchinese\b|\bvietnamese\b|\bkorean\b|\bfilipino\b|\bhmong\b",
     "indigenous": r"indigenous|native american|american indian|alaska native|first nations|\btribal\b|native hawaiian|aboriginal|torres strait|m[aā]ori",
     "minority": r"racial and ethnic|ethnic minorit|minority communit|people of color|communities of color|\bbipoc\b|health disparit|racial disparit|underserved communit",
