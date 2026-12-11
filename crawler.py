@@ -86,7 +86,7 @@ def extract(html):
 
 FOCUS_RX = {  # which community a page names. Used on page title, URL and description (and on body text only for sources set to focus_match)
     "black": r"\bblack\b|african[- ]american|afro[- ]|\bafrican\b",
-    "latino": r"\blatino|\blatina\b|\blatinx\b|\bhispanic|spanish[- ]speaking|en espa[ñn]ol",
+    "latino": r"\blatino|\blatina\b|\blatinx\b|\bhispanic|\\bspanish\\b|espa[ñn]ol",
     "asian": r"\basian|\baapi\b|pacific islander|south asian|\bchinese\b|\bvietnamese\b|\bkorean\b|\bfilipino\b|\bhmong\b",
     "indigenous": r"indigenous|native american|american indian|alaska native|first nations|\btribal\b|native hawaiian|aboriginal|torres strait|m[aā]ori",
     "minority": r"racial and ethnic|ethnic minorit|minority communit|people of color|communities of color|\bbipoc\b|health disparit|racial disparit|underserved communit",
@@ -129,7 +129,7 @@ def crawl(src, max_pages, delay):
         title, desc, text, soup = extract(r.text)
         for a in soup.find_all("a", href=True):
             q.append(urljoin(url, a["href"]))
-        if text.lower().count("autis") < 2 or not title:
+        if not title or (not src.get("trusted_topic") and text.lower().count("autis") < 2):
             continue  # keep the crawl on topic
         by_page = page_focus(title, url, desc)
         listed = list(src.get("focus", []))
@@ -168,6 +168,12 @@ def main():
         REPORT[src["name"]] = {"pages": len(found), "robots": _robots.get(base, (None, "not checked"))[1]}
         if not found:
             print("  0 pages:", REPORT[src["name"]]["robots"])
+    mp = pathlib.Path(__file__).with_name("manual.json")
+    if mp.exists():  # hand-listed starter entries for sites that block or cannot be crawled
+        have = {i["url"].rstrip("/") for i in items}
+        for m in json.load(open(mp, encoding="utf-8")):
+            if m["url"].rstrip("/") not in have:
+                items.append({**{"audience": ["adults", "caregivers"], "cats": [], "regions": ["global"], "focus": [], "checked": "seed"}, **m})
     json.dump(items, open(a.out, "w"), indent=1, ensure_ascii=False)
     rep = {"date": dt.date.today().isoformat(), "total": len(items), "sources": REPORT,
            "by_focus": {f: sum(1 for i in items if f in i["focus"]) for f in FOCUS_RX}}

@@ -155,6 +155,10 @@
   "name": "Autism Speaks",
   "tier": "nonprofit",
   "seeds": [
+   "https://www.autismspeaks.org/blog/how-spanish-resources-help-bilingual-families-autism-community",
+   "https://www.autismspeaks.org/profile/meet-adriana-and-adan-m",
+   "https://www.autismspeaks.org/news/new-autism-spectrum-news-facing-stigma-finding-support",
+   "https://www.autismspeaks.org/profile/meet-bin-f",
    "https://www.autismspeaks.org"
   ],
   "allow": [
@@ -170,7 +174,11 @@
   "max_pages": 40,
   "regions": [
    "us"
-  ]
+  ],
+  "focus": [
+   "latino"
+  ],
+  "focus_match": true
  },
  {
   "name": "Autistic People of Color Fund",
@@ -325,7 +333,8 @@
   "focus": [
    "black",
    "minority"
-  ]
+  ],
+  "trusted_topic": true
  },
  {
   "name": "UNM Autism Portal (Indigenous and Spanish-language resources)",
@@ -353,7 +362,8 @@
    "indigenous",
    "latino"
   ],
-  "focus_match": true
+  "focus_match": true,
+  "trusted_topic": true
  },
  {
   "name": "Seattle Children's Autism Blog",
@@ -375,6 +385,7 @@
   "regions": [
    "us"
   ],
-  "focus": []
+  "focus": [],
+  "trusted_topic": true
  }
 ]
