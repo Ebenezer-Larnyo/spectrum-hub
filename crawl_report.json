@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "total": 295,
+ "total": 299,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 12,
+   "pages": 17,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -59,7 +59,7 @@
    "robots": "ok"
   },
   "UNM Autism Portal (Indigenous and Spanish-language resources)": {
-   "pages": 27,
+   "pages": 26,
    "robots": "ok"
   },
   "Seattle Children's Autism Blog": {
@@ -68,7 +68,7 @@
   }
  },
  "by_focus": {
-  "black": 16,
+  "black": 21,
   "latino": 5,
   "asian": 5,
   "indigenous": 9,
