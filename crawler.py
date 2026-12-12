@@ -24,7 +24,7 @@ CATS = {  # needs, aligned with the themes in Larnyo et al. (2024)
     "care": ["therap", "treatment", "intervention", "speech", "occupational", "medication"],
     "caregivers": ["caregiver", "parent", "famil", "respite", "sibling"],
     "mental": ["anxiety", "depress", "mental health", "sleep", "gastro", "co-occurring"],
-    "tech": ["assistive tech", "augmentative", "aac", "speech-generating", "communication device", "communication app", "visual schedule", "visual support", "text-to-speech", "speech-to-text", "wearable", "noise-cancelling", "noise cancelling", " apps ", "app for", "apps for", "ipad", "tablet", "software", "telehealth", "telepractice", "virtual reality", "robot"],
+    "tech": ["assistive tech", "augmentative", "aac", "speech-generating", "communication device", "communication app", "visual schedule", "visual support", "text-to-speech", "speech-to-text", "wearable", "noise-cancelling", "noise cancelling", " apps ", "app for", "apps for", "ipad", "tablet computer", "assistive software", "telehealth", "telepractice", "virtual reality", "social robot"],
     "advocacy": ["advocacy", "self-advocate", "stigma", "acceptance", "rights", "neurodiversity"],
     "daily": ["routine", "school", "employment", "transition", "sensory", "daily living", "covid"],
     "local": ["find a provider", "find services", "find support", "find a clinic", "directory", "near you", "locator", "state resources", "regional center", "early intervention program", "helpline", "support group", "local chapter", "affiliate", "resource guide", "services in your"],
@@ -36,7 +36,7 @@ AUD = {
 }
 _robots = {}
 SKIP_PATH = re.compile(r"/(author|authors|tag|tags|donate|donation|give|ways-to-give|team|our-team|staff|careers?|jobs|privacy|terms|cookie|login|cart|election|press-releases?|capitol-connection|newsletter)(/|$)|-author-at-|/page/\d+", re.I)
-SKIP_TITLE = re.compile(r"(, author at |^donate\b|^our team\b|^careers?\b|^privacy|^terms\b|\bcapitol connection\b|ways to give|employer match)", re.I)
+SKIP_TITLE = re.compile(r"(, author at |^donate\b|^our team\b|^careers?\b|^privacy|^terms\b|\bcapitol connection\b|ways to give|employer match|^contact us\b|^blog\b|recipient of the|^work with us|^celebrating\b|responds to the)", re.I)
 
 
 def norm(u):
@@ -103,9 +103,17 @@ def page_focus(*texts):
 FLOORS = {"tech": 2, "local": 2}  # topics that few pages are mainly about get a lower bar
 
 
-def tags(table, text, title, floor, n):
-    low, tl = text.lower(), title.lower()
-    sc = {k: sum(low.count(w) for w in ws) + 3 * sum(tl.count(w) for w in ws) for k, ws in table.items()}
+def tags(table, text, title, floor, n, desc=""):
+    """Topics for a page. Words in the title or description count triple. Tech and local pages also need two different
+    keywords, or one in the title or description, so a stray mention in a press release does not file a page there."""
+    low, head = text.lower(), (title + " " + desc).lower()
+    out, sc = [], {}
+    for k, ws in table.items():
+        sc[k] = sum(low.count(w) for w in ws) + 3 * sum(head.count(w) for w in ws)
+        if table is CATS and k in FLOORS:
+            distinct = sum(1 for w in ws if w in low or w in head)
+            if distinct < 2 and not any(w in head for w in ws):
+                sc[k] = 0
     return [k for k in sorted(sc, key=sc.get, reverse=True)[:n] if sc[k] >= (FLOORS.get(k, floor) if table is CATS else floor)]
 
 
@@ -147,7 +155,7 @@ def crawl(src, max_pages, delay):
         out.append({
             "title": title, "url": url, "source": src["name"], "tier": src["tier"],
             "audience": sorted(set(src.get("audience", [])) | set(tags(AUD, text, title, 2, 3))) or ["adults", "caregivers"],
-            "cats": tags(CATS, text, title, 3, 3) or src.get("cats", []),
+            "cats": tags(CATS, text, title, 3, 3, desc) or src.get("cats", []),
             "regions": src.get("regions", ["global"]), "focus": focus,
             "summary": desc or text[:200], "checked": dt.date.today().isoformat(),
         })
