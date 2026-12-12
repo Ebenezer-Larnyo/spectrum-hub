@@ -319,14 +319,14 @@ priv = f"""<section class="heroplain"><h1>Privacy and safety</h1>
 <ul>
 <li><b>Hosting.</b> The page is served by GitHub Pages, which may log visitors’ addresses under GitHub’s own privacy statement.</li>
 <li><b>Fonts.</b> The page loads its fonts from Google Fonts, so Google receives your address when the page loads.</li>
-<li><b>Map.</b> The Map page uses OpenStreetMap services for place search and map pictures (see “The map” below).</li>
+<li><b>Map.</b> The Map page uses OpenStreetMap and Overpass services for place search, nearby places and map pictures (see “The map” below).</li>
 <li><b>Linked sites.</b> Resources open on other websites that have their own privacy practices.</li>
 </ul>
 <h2>The AI companion (Ari)</h2>
 <p>When you send a message to Ari, the text is sent to a server run for this project and then to Claude, an AI model from Anthropic, to write a reply. This page does not store your messages, and the project’s server is set up not to log them. Anthropic processes them under its own privacy policy. Please do not share anything you would not want an AI service to process, such as full names, addresses or medical record details. If you use voice input, your browser’s speech service may send your audio to its provider. Messages that mention self-harm, abuse or immediate danger get a fixed safety message and are not sent to the AI.</p>
 <p>The companion is meant for adults. If you are under 18, please do not use it without a trusted adult. It can make mistakes, so check anything important with a qualified professional.</p>
 <h2>The map</h2>
-<p>The Map page works without an account and this site saves nothing you type. To find a place, the text you enter is sent to OpenStreetMap’s Nominatim search service, and the map pictures are loaded from OpenStreetMap’s servers, so OpenStreetMap receives your address and what you searched. The button “Use my location” asks your device for its location only when you press it, and sends those coordinates to the same service to work out the country. See <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap’s privacy policy</a>.</p>
+<p>The Map page works without an account and this site saves nothing you type. To find a place, the text you enter is sent to OpenStreetMap’s Nominatim search service, and the map pictures are loaded from OpenStreetMap’s servers, so OpenStreetMap receives your address and what you searched. To look for more places, the area you searched, rounded to about 1 km, is also sent to the Overpass API, a public service that reads OpenStreetMap data (the Overpass servers receive your address too). The button “Use my location” asks your device for its location only when you press it, and sends those coordinates to the same service to work out the country. See <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap’s privacy policy</a>.</p>
 <h2>The crawler</h2>
 <p>SpectrumHubBot reads only public pages, follows each site’s robots.txt rules, waits between requests, does not visit forums or social media, and collects no personal data. Site owners can ask us to stop at the email below.</p>
 <h2>Contact</h2>
@@ -355,6 +355,7 @@ MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 #mapview{height:440px;border:var(--bw) solid var(--line);border-radius:18px;position:relative;z-index:0;isolation:isolate}
 .mlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .mitem{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:12px 14px}
+.mosm{background:var(--accent);border:2px solid #fff;border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 1px #1f2b33}
 .mhere{background:#f5d58a;border:3px solid #1f2b33;border-radius:50%;box-sizing:border-box}
 .mitem h4{margin:0 0 4px}.mitem p{margin:4px 0}
 #mhead:focus{outline:2px solid var(--accent);outline-offset:4px}
@@ -362,7 +363,7 @@ MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 </style>"""
 map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources near you</h1>
 <p class="lede">Type a city, town or postcode anywhere in the world to see the closest listed places. The map is new and starts small, so many areas have no listings yet.</p></section>
-<section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search">
+<section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search" data-overpass="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter">
 <form id="mq" role="search" aria-label="Find places near you">
 <label for="mplace">City, town or postcode</label>
 <div class="mrow"><input id="mplace" type="search" autocomplete="off" placeholder="For example: Libreville, Gabon"><button type="submit">Search</button><button type="button" id="mloc">Use my location</button></div>
@@ -378,7 +379,8 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 <div class="mmapcol"><div id="mapview" role="region" aria-label="Map of listed places. The same places are listed as text in the results."></div></div>
 </div>
 <section class="card" style="margin-top:16px"><h2>Before you search</h2>
-<p>Your search text goes to OpenStreetMap’s Nominatim service, and the map pictures come from OpenStreetMap, so they receive your address and what you typed. This site stores nothing. “Use my location” runs only when you press it. <a href="privacy.html">Read more</a>.</p>
+<p>Your search text goes to OpenStreetMap’s Nominatim service, and the map pictures come from OpenStreetMap, so they receive your address and what you typed. To find more places, the searched area (rounded to about 1 km) is sent to Overpass, a public service that reads OpenStreetMap data. This site stores nothing. “Use my location” runs only when you press it. <a href="privacy.html">Read more</a>.</p>
+<p>Places that come from OpenStreetMap are added by volunteers, so they can be missing, out of date or wrong, and this project has not checked them. Please confirm details with the organization.</p>
 <p>A listing is not an endorsement and has not been checked for quality, cost or whether it accepts new people. Pins marked approximate show the city centre, not the address. Please confirm details with the organization.</p>
 <h2>Know a place that should be here?</h2>
 <p>Resource centers, clinics, support groups, book clubs and social spaces are all welcome, in any country. <a href="{_mail}">Email a suggestion</a> with the name, city, country and website. A person on the team reads each one before it is added.</p></section>
