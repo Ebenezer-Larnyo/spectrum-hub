@@ -96,8 +96,8 @@
     if (i >= OVERPASS.length) return Promise.reject(new Error('no overpass'));
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 16000);
     return fetch(OVERPASS[i] + '?data=' + encodeURIComponent(q), {signal: c.signal}).then(function (r) {
-      clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json();
-    }).catch(function () { clearTimeout(t); return overpass(q, i + 1); });
+      clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    }).catch(function (err) { clearTimeout(t); overpass.last = (err && err.name === 'AbortError') ? 'timed out' : String((err && err.message) || err); return overpass(q, i + 1); });
   }
   // Nominatim searches OpenStreetMap names from an index, so it answers fast even in big cities.
   // Overpass scans names inside an area, which is slow in a large city, so it only looks near the place and adds to what Nominatim finds.
@@ -112,14 +112,15 @@
   function labelFor(r) {
     var a = r.address || {}, first = r.name || String(r.display_name).split(',')[0].trim();
     var region = a.state || a.region || a.province || '', country = a.country || '';
-    var parts = [first, region, country].filter(function (x, i, arr) { return x && arr.indexOf(x) === i; });
+    var town = /\d/.test(first) ? (a.city || a.town || a.village || a.municipality || '') : '';  // a zip code alone is hard to check, so add its town
+    var parts = [first, town, region, country].filter(function (x, i, arr) { return x && arr.indexOf(x) === i; });
     return parts.length > 1 ? parts.join(', ') : short(r.display_name, 2);
   }
 
   function findOsm(s, token) {
     var lat = Math.round(s.lat * 100) / 100, lon = Math.round(s.lon * 100) / 100;  // about 1 km
     var r = osmKm(), rO = Math.min(r, 30), rN = Math.min(r, 300), finished = false, pending = 2, deadline;
-    s.osmState = 'loading'; s.osmKm = r; s.osm = []; s.errors = 0; s.sent = 0; s.slow = false;
+    s.osmState = 'loading'; s.osmKm = r; s.osm = []; s.errors = 0; s.sent = 0; s.slow = false; s.log = [];
 
     function add(p) {
       if (!p) return;
@@ -134,7 +135,7 @@
     }
     function finish(why) {
       if (finished || token !== seq) return;
-      finished = true; clearTimeout(deadline);
+      finished = true; clearTimeout(deadline); if (why === 'slow') s.log.push('Stopped waiting after ' + Math.round((+box0() || 30000) / 1000) + ' seconds.');
       var auto = s.osm.filter(function (p) { return !p.related; }).length, rel = s.osm.length - auto;
       s.osmState = (s.errors >= s.sent && !s.osm.length) ? 'failed' : 'done';
       s.osmNote = s.osmState === 'failed' ? 'The OpenStreetMap servers did not answer just now, so only places the team has listed are shown. Please try again in a minute.'
@@ -144,12 +145,12 @@
     function settled() { if (--pending === 0) finish('done'); }
 
     // route 1: Overpass, one lightweight query at a time
-    var chainO = Promise.resolve();
+    var chainO = Promise.resolve(), oi = 0;
     [qLatin(rO, lat, lon), qOther(rO, lat, lon), qRelated(Math.min(rO, 25), lat, lon)].forEach(function (q) {
       chainO = chainO.then(function () {
         if (finished || token !== seq) return;
-        s.sent++;
-        return overpass(q, 0).then(function (d) { (d.elements || []).forEach(function (e) { add(fromOsm(e)); }); if (!finished && token === seq) render(true); }, function () { s.errors++; });
+        s.sent++; var tag = 'Overpass ' + (++oi) + ' of 3';
+        return overpass(q, 0).then(function (d) { var n = (d.elements || []).length; s.log.push(tag + ': ' + n + ' found'); (d.elements || []).forEach(function (e) { add(fromOsm(e)); }); if (!finished && token === seq) render(true); }, function () { s.errors++; s.log.push(tag + ': failed (' + (overpass.last || 'no answer') + ')'); });
       });
     });
     chainO.then(settled, settled);
@@ -164,9 +165,10 @@
         return new Promise(function (ok) { setTimeout(ok, i ? 1100 : 0); }).then(function () {
           if (finished || token !== seq) return;
           s.sent++;
-          return get(GEO + '?format=jsonv2&limit=40&extratags=1&bounded=1&viewbox=' + box + '&q=' + encodeURIComponent(term)).then(function (list) {
-            list.forEach(function (x) { add(fromNominatim(x)); }); if (!finished && token === seq) render(true);
-          }, function () { s.errors++; });
+          return get(GEO + '?format=jsonv2&limit=40&extratags=1&bounded=1&viewbox=' + vb + '&q=' + encodeURIComponent(term)).then(function (list) {
+            var kept = 0; list.forEach(function (x) { var p = fromNominatim(x); if (p) { kept++; add(p); } });
+            s.log.push('Nominatim “' + term + '”: ' + list.length + ' returned, ' + kept + ' kept'); if (!finished && token === seq) render(true);
+          }, function (err) { s.errors++; s.log.push('Nominatim “' + term + '”: failed (' + err.message + ')'); });
         });
       });
     });
@@ -228,6 +230,13 @@
     return el('div', {}, [el('h3', {text: title || 'Organizations for your country'}), ol]);
   }
 
+  function otherMaps(s) {
+    var where = s.label === 'your location' ? s.lat.toFixed(4) + ',' + s.lon.toFixed(4) : s.label, qs = 'autism services near ' + where;
+    function ext(href, text) { return el('a', {href: href, target: '_blank', rel: 'noopener noreferrer', text: text}); }
+    return [ext('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(qs), 'Google Maps'), ' · ',
+      ext('https://maps.apple.com/?q=' + encodeURIComponent('autism services') + '&sll=' + s.lat + ',' + s.lon, 'Apple Maps'), ' · ',
+      ext('https://www.bing.com/maps?q=' + encodeURIComponent(qs), 'Bing Maps')];
+  }
   function render(fromOsm) {
     drawPins();
     results.textContent = '';
@@ -241,6 +250,7 @@
     var country = s.cc ? places.filter(function (p) { return p.scope === 'country' && p.country === s.cc && typeOk(p); }) : [];
 
     if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'card', role: 'status', text: 'Still searching OpenStreetMap for places near ' + s.label + '. Results appear below as they arrive.'}));
+    if (!within.length && s.osmState !== 'loading') results.appendChild(el('div', {'class': 'card'}, [el('p', {}, [el('strong', {text: 'No places found within ' + distLabel(R) + ' of ' + s.label + ' yet.'})]), el('p', {}, ['Try these maps: '].concat(otherMaps(s), ['. You can also choose a wider distance above.']))]));
     if (near.length) results.appendChild(group(within.length ? 'Within ' + distLabel(R) + ' of ' + s.label : 'Nothing within ' + distLabel(R) + ' yet. The closest are:', near));
     if (within.length > limit) {
       var more = el('button', {type: 'button', 'class': 'mlink', text: 'Show more places (' + (within.length - limit) + ' more)'});
@@ -263,12 +273,12 @@
     if (!within.length && !country.length && s.osmState === 'done' && R >= 300) {
       results.appendChild(el('p', {'class': 'card', text: 'No places are listed for this area yet. That is a gap in the data, not a sign that none exist. Try the main search and country pages for national and online resources.'}));
     }
-    var where = s.label === 'your location' ? s.lat.toFixed(4) + ',' + s.lon.toFixed(4) : s.label, qs = 'autism services near ' + where;
-    function ext(href, text) { return el('a', {href: href, target: '_blank', rel: 'noopener noreferrer', text: text}); }
-    results.appendChild(el('p', {}, ['Not enough here? Search other maps: ',
-      ext('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(qs), 'Google Maps'), ' · ',
-      ext('https://maps.apple.com/?q=' + encodeURIComponent('autism services') + '&sll=' + s.lat + ',' + s.lon, 'Apple Maps'), ' · ',
-      ext('https://www.bing.com/maps?q=' + encodeURIComponent(qs), 'Bing Maps'), '. Confirm details with the organization. ', el('a', {href: 'privacy.html#map', text: 'More in Privacy and safety'}), '.']));
+    results.appendChild(el('p', {}, ['Not enough here? Search other maps: '].concat(otherMaps(s), ['. Confirm details with the organization. ', el('a', {href: 'privacy.html#map', text: 'More in Privacy and safety'}), '.'])));
+    if (s.log && s.log.length && s.osmState !== 'loading') {
+      var det = el('details', {'class': 'nt'}, [el('summary', {text: 'Search details'}),
+        el('p', {text: 'Searched around ' + s.lat.toFixed(2) + ', ' + s.lon.toFixed(2) + ' (' + s.label + '), ' + (s.osmKm || '') + ' km.'})]);
+      var ul = el('ul'); s.log.forEach(function (x) { ul.appendChild(el('li', {text: x})); }); det.appendChild(ul); results.appendChild(det);
+    }
     results.appendChild(el('p', {'class': 'nt'}, ['Missing a place? Add it on ', el('a', {href: 'https://www.openstreetmap.org/', target: '_blank', rel: 'noopener noreferrer', text: 'OpenStreetMap'}), ' and it can appear here, or email us using the link below. ', el('a', {href: 'index.html', text: 'Search all resources'}), ' · ', el('a', {href: 'regions/index.html', text: 'Browse by country'})]));
 
     if (!fromOsm || !here) {
@@ -308,7 +318,8 @@
   }
   function get(url) {
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 10000);
-    return fetch(url, {signal: c.signal, headers: {'Accept': 'application/json'}}).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    return fetch(url, {signal: c.signal, headers: {'Accept': 'application/json'}}).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); },
+      function (err) { clearTimeout(t); throw new Error(err && err.name === 'AbortError' ? 'timed out' : 'network error'); });
   }
   function search(text) {
     say('Searching…'); pick.textContent = '';
