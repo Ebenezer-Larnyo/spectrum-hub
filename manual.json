@@ -49,5 +49,81 @@
    "caregivers"
   ],
   "summary": "A story about stigma and support for a Hispanic and Latino family, with Spanish-language resources."
+ },
+ {
+  "title": "AFIRM: Augmentative and Alternative Communication (AAC)",
+  "url": "https://afirm.fpg.unc.edu/augmentative-alternative-communication",
+  "source": "AFIRM, UNC Frank Porter Graham Child Development Institute",
+  "tier": "academic",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech",
+   "care"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "A university module on AAC for learners with autism, with a step-by-step guide, a guide for parents and family members, and progress checklists."
+ },
+ {
+  "title": "Do2Learn",
+  "url": "https://www.do2learn.com",
+  "source": "Do2Learn",
+  "tier": "community",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech",
+   "daily"
+  ],
+  "regions": [
+   "global"
+  ],
+  "focus": [],
+  "summary": "Games, songs, communication cards and printable visual supports for people with special needs. Some materials are free and some are paid."
+ },
+ {
+  "title": "Use Visual Strategies",
+  "url": "https://usevisualstrategies.com/",
+  "source": "Use Visual Strategies",
+  "tier": "community",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech",
+   "daily"
+  ],
+  "regions": [
+   "global"
+  ],
+  "focus": [],
+  "summary": "Ideas for using pictures and other visual supports with people who learn best by seeing, including many autistic children."
+ },
+ {
+  "title": "Nebraska Assistive Technology Partnership: resources",
+  "url": "https://atp.nebraska.gov/resources",
+  "source": "Nebraska Assistive Technology Partnership",
+  "tier": "gov",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech",
+   "daily"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Recorded sessions on apps, AAC, visual supports, timers and other assistive technology for students on the autism spectrum, from a state program."
  }
 ]
