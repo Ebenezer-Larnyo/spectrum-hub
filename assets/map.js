@@ -14,7 +14,7 @@
   var TYPES = {organization: 'Organization', clinic: 'Clinic or center', support: 'Support group', social: 'Social space or club', school: 'School or program'};
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('mq'), input = $('mplace'), typeSel = $('mtype'), status = $('mstat'), pick = $('mpick'), results = $('mres'), heading = $('mhead'), locBtn = $('mloc');
+  var distSel = $('mdist'), relBox = $('mrel'), form = $('mq'), input = $('mplace'), typeSel = $('mtype'), status = $('mstat'), pick = $('mpick'), results = $('mres'), heading = $('mhead'), locBtn = $('mloc');
   var places = [], state = null, here = null, map, seq = 0, limit = 8;
   var pins = L.layerGroup(), osmPins = L.layerGroup();
 
@@ -35,7 +35,10 @@
     return 12742 * Math.asin(Math.sqrt(h));
   }
   function dist(k) { var mi = k * 0.621371; return (k < 10 ? k.toFixed(1) : Math.round(k)) + ' km (' + (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + ' mi)'; }
-  function typeOk(p) { return !typeSel.value || p.type === typeSel.value; }
+  function typeOk(p) { return (!typeSel.value || p.type === typeSel.value) && (!p.related || relBox.checked); }
+  function radius() { return +distSel.value; }
+  function osmKm() { return Math.max(10, Math.min(radius(), 150)); }  // what we ask OpenStreetMap for, to keep the lookup fast
+  function distLabel(k) { return k >= 20000 ? 'any distance' : dist(k); }
   function safeUrl(u) {
     if (!u) return '';
     u = String(u).trim();
@@ -54,8 +57,9 @@
     var t = e.tags || {}, lat = e.lat !== undefined ? e.lat : (e.center && e.center.lat), lon = e.lon !== undefined ? e.lon : (e.center && e.center.lon);
     if (!t.name || lat === undefined || lon === undefined) return null;
     var street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
+    var hay = [t.name, t.description, t['healthcare:speciality'], t['social_facility:for']].join(' ');
     return {
-      name: t.name, type: inferType(t), lat: +lat, lon: +lon, osm: true,
+      name: t.name, type: inferType(t), lat: +lat, lon: +lon, osm: true, related: !/autis|asperger|neurodiver/i.test(hay),
       url: safeUrl(t.website || t['contact:website'] || t.url),
       osmUrl: 'https://www.openstreetmap.org/' + e.type + '/' + e.id,
       address: [street, t['addr:city'], t['addr:postcode']].filter(Boolean).join(', '),
@@ -70,9 +74,14 @@
     });
   }
   function query(r, lat, lon) {
-    var a = '(around:' + r + ',' + lat + ',' + lon + ')';
-    return '[out:json][timeout:20];(nwr["name"~"autis|asperger|neurodiver",i]' + a + ';nwr["healthcare:speciality"~"autis",i]' + a +
-      ';nwr["social_facility:for"~"autis",i]' + a + ';nwr["description"~"autis",i]' + a + ';);out center tags 80;';
+    var a = '(around:' + (r * 1000) + ',' + lat + ',' + lon + ')', b = '(around:' + (Math.min(r, 50) * 1000) + ',' + lat + ',' + lon + ')';
+    return '[out:json][timeout:25];(' +
+      'nwr["name"~"autis|asperger|neurodiver",i]' + a + ';nwr["healthcare:speciality"~"autis",i]' + a +
+      ';nwr["social_facility:for"~"autis",i]' + a + ';nwr["description"~"autis",i]' + a +
+      ';nwr["name"~"applied behavio|behaviou?r analy|developmental|special needs|special education|neurodevelopment|early intervention|disabilit",i]' + b +
+      ';nwr["social_facility:for"~"disabled|mental_health|learning|intellectual",i]' + b +
+      ';nwr["healthcare:speciality"~"developmental",i]' + b + ';nwr["school:for"~"special|disabled|autis",i]' + b +
+      ';);out center tags 200;';
   }
   function overpass(q, i) {
     if (i >= OVERPASS.length) return Promise.reject(new Error('no overpass'));
@@ -83,19 +92,16 @@
   }
   function findOsm(s, token) {
     var lat = Math.round(s.lat * 100) / 100, lon = Math.round(s.lon * 100) / 100;  // about 1 km
-    function run(r) {
-      return overpass(query(r, lat, lon), 0).then(function (d) {
-        var seen = {}, out = [];
-        (d.elements || []).forEach(function (e) { var p = fromOsm(e); if (p && !seen[p.name + p.lat] && !duplicate(p)) { seen[p.name + p.lat] = 1; out.push(p); } });
-        return out;
-      });
-    }
-    run(30000).then(function (a) { return a.length ? a : run(150000); }).then(function (list) {
+    var r = osmKm();
+    s.osmState = 'loading'; s.osmKm = r;
+    overpass(query(r, lat, lon), 0).then(function (d) {
+      var seen = {}, out = [];
+      (d.elements || []).forEach(function (e) { var p = fromOsm(e); if (p && !seen[p.name + p.lat] && !duplicate(p)) { seen[p.name + p.lat] = 1; out.push(p); } });
       if (token !== seq) return;
-      s.osm = list; s.osmState = 'done'; render(true);
+      s.osm = out; s.osmState = 'done'; render(true);
     }, function () {
       if (token !== seq) return;
-      s.osm = []; s.osmState = 'failed'; render(true);
+      s.osm = []; s.osmState = 'failed'; s.osmKm = 0; render(true);
     });
   }
 
@@ -129,6 +135,7 @@
     if (p.osm) {
       if (p.address) li.appendChild(el('p', {text: p.address}));
       if (p.phone) li.appendChild(el('p', {text: 'Phone: ' + p.phone}));
+      if (p.related) li.appendChild(el('p', {'class': 'nt', text: 'Related service. It may not be specific to autism.'}));
       li.appendChild(el('p', {'class': 'nt'}, ['Community-mapped on OpenStreetMap, so it may be out of date. Confirm before you go. ', el('a', {href: p.osmUrl, target: '_blank', rel: 'noopener noreferrer', text: 'View on OpenStreetMap'})]));
     } else if (p.precision === 'city' || p.precision === 'area') {
       li.appendChild(el('p', {'class': 'nt', text: 'Pin is approximate. Check the website for the address.'}));
@@ -155,23 +162,30 @@
     results.textContent = '';
     if (!state) return;
     var s = state;
+    var R = radius();
     var all = places.filter(function (p) { return p.scope === 'local' && typeOk(p); }).concat((s.osm || []).filter(typeOk))
       .map(function (p) { return {p: p, d: km(s.lat, s.lon, p.lat, p.lon)}; }).sort(function (a, b) { return a.d - b.d; });
-    var within = all.filter(function (x) { return x.d <= 300; });
+    var within = all.filter(function (x) { return x.d <= R; });
     var near = within.length ? within.slice(0, limit) : all.slice(0, 3);
     var country = s.cc ? places.filter(function (p) { return p.scope === 'country' && p.country === s.cc && typeOk(p); }) : [];
 
-    if (near.length) results.appendChild(group(within.length ? 'Closest places to ' + s.label : 'No places within 300 km yet. The closest are:', near));
+    if (near.length) results.appendChild(group(within.length ? 'Within ' + distLabel(R) + ' of ' + s.label : 'Nothing within ' + distLabel(R) + ' yet. The closest are:', near));
     if (within.length > limit) {
       var more = el('button', {type: 'button', 'class': 'mlink', text: 'Show more places (' + (within.length - limit) + ' more)'});
       more.addEventListener('click', function () { limit += 12; render(true); });
       results.appendChild(el('p', {}, [more]));
     }
+    var wider = [].slice.call(distSel.options).filter(function (o) { return +o.value > R; })[0];
+    if (wider && within.length < 4 && s.osmState !== 'loading') {
+      var wb = el('button', {type: 'button', 'class': 'mlink', text: 'Search within ' + wider.text});
+      wb.addEventListener('click', function () { distSel.value = wider.value; distSel.dispatchEvent(new Event('change')); });
+      results.appendChild(el('p', {}, ['Only ' + within.length + ' found. ', wb]));
+    }
     if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'nt', text: 'Checking OpenStreetMap for more places nearby…'}));
     if (s.osmState === 'failed') results.appendChild(el('p', {'class': 'nt', text: 'Community map data could not be loaded just now, so only places the team has listed are shown.'}));
     if (country.length) results.appendChild(countryGroup(country));
     if (!near.length && !country.length && s.osmState !== 'loading') results.appendChild(el('p', {text: 'Nothing matches this filter yet.'}));
-    if (!within.length && !country.length && s.osmState === 'done') {
+    if (!within.length && !country.length && s.osmState === 'done' && R >= 300) {
       results.appendChild(el('p', {'class': 'card', text: 'No places are listed for this area yet. That is a gap in the data, not a sign that none exist. Try the main search and country pages for national and online resources.'}));
     }
     results.appendChild(el('p', {'class': 'nt'}, ['Missing a place? Add it on ', el('a', {href: 'https://www.openstreetmap.org/', target: '_blank', rel: 'noopener noreferrer', text: 'OpenStreetMap'}), ' and it can appear here, or email us using the link below. ', el('a', {href: 'index.html', text: 'Search all resources'}), ' · ', el('a', {href: 'regions/index.html', text: 'Browse by country'})]));
@@ -183,8 +197,8 @@
       if (pts.length > 1) map.fitBounds(pts, {padding: [40, 40], maxZoom: 11, animate: !reduce});
       else map.setView([s.lat, s.lon], 6, {animate: !reduce});
     }
-    say(within.length ? within.length + ' place' + (within.length === 1 ? '' : 's') + ' within 300 km of ' + s.label + (s.osmState === 'loading' ? ', still checking for more.' : '.')
-      : (s.osmState === 'loading' ? 'Looking for places near ' + s.label + '…' : 'No places within 300 km of ' + s.label + '.'));
+    say(within.length ? within.length + ' place' + (within.length === 1 ? '' : 's') + ' within ' + distLabel(R) + ' of ' + s.label + (s.osmState === 'loading' ? ', still checking for more.' : '.')
+      : (s.osmState === 'loading' ? 'Looking for places near ' + s.label + '…' : 'No places within ' + distLabel(R) + ' of ' + s.label + '.'));
     if (!fromOsm) heading.focus();
   }
 
@@ -242,6 +256,12 @@
 
   form.addEventListener('submit', function (ev) { ev.preventDefault(); var t = input.value.trim(); if (t) search(t); else say('Type a city, town or postcode first.'); });
   typeSel.addEventListener('change', function () { render(true); });
+  relBox.addEventListener('change', function () { render(true); });
+  distSel.addEventListener('change', function () {
+    if (!state) return;
+    limit = 8;
+    if (osmKm() > (state.osmKm || 0)) { var token = ++seq; state.osmState = 'loading'; render(true); findOsm(state, token); } else render(true);
+  });
   locBtn.addEventListener('click', locate);
 
   get('places.json?v=' + Date.now()).then(function (d) {

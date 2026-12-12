@@ -141,6 +141,42 @@
    "precision": "area",
    "url": "https://thesteppingstonesgroup.com",
    "summary": "Private provider of ABA therapy and diagnostic evaluations for children with autism and developmental delays. Learning center at 5385 Hollister Ave., Goleta."
+  },
+  {
+   "id": "nas-uk",
+   "name": "National Autistic Society",
+   "type": "organization",
+   "scope": "country",
+   "country": "GB",
+   "url": "https://www.autism.org.uk",
+   "summary": "UK charity for autistic people and families, with guidance, a support line and local branches."
+  },
+  {
+   "id": "autism-canada",
+   "name": "Autism Canada",
+   "type": "organization",
+   "scope": "country",
+   "country": "CA",
+   "url": "https://autismcanada.org",
+   "summary": "National Canadian autism organization offering information and resources."
+  },
+  {
+   "id": "aspect-au",
+   "name": "Autism Spectrum Australia (Aspect)",
+   "type": "organization",
+   "scope": "country",
+   "country": "AU",
+   "url": "https://www.autismspectrum.org.au",
+   "summary": "Australian autism organization providing education, services and information."
+  },
+  {
+   "id": "amaze-au",
+   "name": "Amaze",
+   "type": "organization",
+   "scope": "country",
+   "country": "AU",
+   "url": "https://www.amaze.org.au",
+   "summary": "Victoria’s autism peak body, with information and support for autistic people and families."
   }
  ]
 }

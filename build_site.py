@@ -346,6 +346,9 @@ MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 #hubmap label{display:block;font-weight:700;margin:12px 0 4px}
 #hubmap .mrow{display:flex;flex-wrap:wrap;gap:8px}
 #hubmap #mplace{flex:1 1 240px}
+#hubmap .mopts{display:flex;flex-wrap:wrap;gap:4px 16px}
+#hubmap label.mchk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px}
+#hubmap label.mchk input{min-height:0;width:22px;height:22px;margin-top:2px;flex:none}
 #hubmap button,.mlink{font:inherit}
 #hubmap .mrow button{min-height:44px;padding:8px 18px;border-radius:12px;border:var(--bw) solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}
 #hubmap #mloc{background:var(--surface);color:var(--accent)}
@@ -367,8 +370,13 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 <form id="mq" role="search" aria-label="Find places near you">
 <label for="mplace">City, town or postcode</label>
 <div class="mrow"><input id="mplace" type="search" autocomplete="off" placeholder="For example: Libreville, Gabon"><button type="submit">Search</button><button type="button" id="mloc">Use my location</button></div>
-<label for="mtype">Type of place</label>
-<select id="mtype">{_opts}</select>
+<div class="mopts">
+<div><label for="mdist">How close</label>
+<select id="mdist"><option value="10">10 km (6 mi)</option><option value="25">25 km (16 mi)</option><option value="50">50 km (31 mi)</option><option value="100" selected>100 km (62 mi)</option><option value="300">300 km (186 mi)</option><option value="1000">1,000 km (621 mi)</option><option value="20000">Any distance</option></select></div>
+<div><label for="mtype">Type of place</label>
+<select id="mtype">{_opts}</select></div>
+</div>
+<label class="mchk"><input type="checkbox" id="mrel" checked> Include related disability and developmental services (searched within 50 km, may not be specific to autism)</label>
 </form>
 <p class="nt" id="mcount" style="margin:8px 0 0"></p>
 <p id="mstat" role="status" aria-live="polite" style="margin:8px 0 0"></p>
@@ -380,7 +388,7 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 </div>
 <section class="card" style="margin-top:16px"><h2>Before you search</h2>
 <p>Your search text goes to OpenStreetMap’s Nominatim service, and the map pictures come from OpenStreetMap, so they receive your address and what you typed. To find more places, the searched area (rounded to about 1 km) is sent to Overpass, a public service that reads OpenStreetMap data. This site stores nothing. “Use my location” runs only when you press it. <a href="privacy.html">Read more</a>.</p>
-<p>Places that come from OpenStreetMap are added by volunteers, so they can be missing, out of date or wrong, and this project has not checked them. Please confirm details with the organization.</p>
+<p>Places that come from OpenStreetMap are added by volunteers, so they can be missing, out of date or wrong, and this project has not checked them. To keep searches fast, OpenStreetMap is searched up to 150 km from your place, even if you pick a longer distance. Please confirm details with the organization.</p>
 <p>A listing is not an endorsement and has not been checked for quality, cost or whether it accepts new people. Pins marked approximate show the city centre, not the address. Please confirm details with the organization.</p>
 <h2>Know a place that should be here?</h2>
 <p>Resource centers, clinics, support groups, book clubs and social spaces are all welcome, in any country. <a href="{_mail}">Email a suggestion</a> with the name, city, country and website. A person on the team reads each one before it is added.</p></section>
