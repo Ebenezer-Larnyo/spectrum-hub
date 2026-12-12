@@ -102,6 +102,45 @@
    "country": "US",
    "url": "https://autismsociety.org",
    "summary": "National US organization with local affiliates. Check its site for one near you."
+  },
+  {
+   "id": "tri-counties-regional-center",
+   "name": "Tri-Counties Regional Center",
+   "type": "organization",
+   "scope": "local",
+   "city": "Santa Barbara, California",
+   "country": "US",
+   "lat": 34.4217,
+   "lon": -119.6853,
+   "precision": "area",
+   "url": "https://www.tri-counties.org",
+   "summary": "Regional center that coordinates services for people with developmental disabilities, including autism, across Santa Barbara, Ventura and San Luis Obispo counties. Main office: 520 E. Montecito St., Santa Barbara."
+  },
+  {
+   "id": "pathpoint-santa-barbara",
+   "name": "Pathpoint",
+   "type": "organization",
+   "scope": "local",
+   "city": "Santa Barbara, California",
+   "country": "US",
+   "lat": 34.4262,
+   "lon": -119.7121,
+   "precision": "area",
+   "url": "https://pathpoint.org",
+   "summary": "Santa Barbara organization listed in a local resource guide for autism and developmental disabilities in the Santa Barbara and Goleta area. Office: 902 Laguna St."
+  },
+  {
+   "id": "santa-barbara-autism-learning-center",
+   "name": "Santa Barbara Autism Learning Center (Community Autism Services)",
+   "type": "clinic",
+   "scope": "local",
+   "city": "Goleta, California",
+   "country": "US",
+   "lat": 34.4337,
+   "lon": -119.8083,
+   "precision": "area",
+   "url": "https://thesteppingstonesgroup.com",
+   "summary": "Private provider of ABA therapy and diagnostic evaluations for children with autism and developmental delays. Learning center at 5385 Hollister Ave., Goleta."
   }
  ]
 }
