@@ -1,0 +1,14 @@
+{
+ "about": "Places and organizations shown on the Hub map. Locations marked precision=city are approximate (city centre). scope=local items appear as map pins; scope=country items are national or regional organizations without a single address. Listing a place is not an endorsement. To add or correct an entry, email the project contact.",
+ "updated": "2026-12-11",
+ "places": [
+  {"id":"autism-western-cape","name":"Autism Western Cape","type":"organization","scope":"local","city":"Cape Town","country":"ZA","lat":-33.9249,"lon":18.4241,"precision":"city","url":"https://www.autismwesterncape.org.za","summary":"Autism organization serving the Western Cape, based in the Cape Town area."},
+  {"id":"color-of-autism-detroit","name":"The Color of Autism Foundation","type":"organization","scope":"local","city":"Detroit, Michigan","country":"US","lat":42.3314,"lon":-83.0458,"precision":"city","url":"https://www.thecolorofautism.org","summary":"Foundation focused on Black families affected by autism, with a presence in the Detroit area."},
+  {"id":"unm-cdd","name":"UNM Center for Development and Disability","type":"clinic","scope":"local","city":"Albuquerque, New Mexico","country":"US","lat":35.0844,"lon":-106.6504,"precision":"city","url":"https://cdd.health.unm.edu/autismportal/","summary":"University program whose Autism Portal includes Indigenous and Spanish-language resources."},
+  {"id":"seattle-childrens-autism-center","name":"Seattle Children's Autism Center","type":"clinic","scope":"local","city":"Seattle, Washington","country":"US","lat":47.6062,"lon":-122.3321,"precision":"city","url":"https://www.seattlechildrens.org/clinics/autism-center/","summary":"Hospital autism center. Its blog features programs for Chinese and Vietnamese families."},
+  {"id":"autism-south-africa","name":"Autism South Africa","type":"organization","scope":"country","country":"ZA","url":"https://www.aut2know.co.za","summary":"National South African autism organization. Check its site for services near you."},
+  {"id":"aact-ghana","name":"Autism Awareness Care and Training","type":"organization","scope":"country","country":"GH","url":"https://aactgh.org","summary":"Ghana-based autism organization. Contact them for locations and services."},
+  {"id":"nhs-autism","name":"NHS: Autism","type":"organization","scope":"country","country":"GB","url":"https://www.nhs.uk/conditions/autism/","summary":"National health service guidance on autism, assessment and support in the United Kingdom."},
+  {"id":"autism-society-america","name":"Autism Society of America","type":"organization","scope":"country","country":"US","url":"https://autismsociety.org","summary":"National US organization with local affiliates. Check its site for one near you."}
+ ]
+}

@@ -113,7 +113,7 @@ def shell(title, desc, path, body, ld=None, depth=0, noindex=False):
     foot = (f'<nav aria-label="About" style="margin-bottom:8px"><a href="{root}about.html">About and contact</a> · '
             f'<a href="{root}privacy.html">Privacy and safety</a> · <a href="{root}glossary.html">Glossary</a> · '
             f'<a href="{root}topics/index.html">Topics</a> · <a href="{root}start/index.html">Start here</a> · '
-            f'<a href="{root}community/index.html">Communities</a> · <a href="{root}sitemap.html">Site map</a> · '
+            f'<a href="{root}community/index.html">Communities</a> · <a href="{root}map.html">Map</a> · <a href="{root}sitemap.html">Site map</a> · '
             f'<a href="{root}index.html">Search all resources</a></nav>')
     brand = BRAND.replace('href="#hub"', f'href="{root}index.html"')
     page = f"""<!doctype html>
@@ -130,7 +130,7 @@ def shell(title, desc, path, body, ld=None, depth=0, noindex=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">{brand}
-<nav class="sec" aria-label="Sections"><a href="{root}index.html">Resources</a><a href="{root}topics/index.html">Topics</a><a href="{root}start/index.html">Start here</a><a href="{root}community/index.html">Communities</a><a href="{root}glossary.html">Glossary</a><a href="{root}index.html#companion">Companion</a><a href="{root}about.html">About</a></nav>
+<nav class="sec" aria-label="Sections"><a href="{root}index.html">Resources</a><a href="{root}topics/index.html">Topics</a><a href="{root}start/index.html">Start here</a><a href="{root}community/index.html">Communities</a><a href="{root}map.html">Map</a><a href="{root}glossary.html">Glossary</a><a href="{root}index.html#companion">Companion</a><a href="{root}about.html">About</a></nav>
 <div class="tools">{COMFORT}</div></div><div class="ribbon" aria-hidden="true"></div></header>
 <main class="wrap" id="main">
 {body}
@@ -319,11 +319,14 @@ priv = f"""<section class="heroplain"><h1>Privacy and safety</h1>
 <ul>
 <li><b>Hosting.</b> The page is served by GitHub Pages, which may log visitors’ addresses under GitHub’s own privacy statement.</li>
 <li><b>Fonts.</b> The page loads its fonts from Google Fonts, so Google receives your address when the page loads.</li>
+<li><b>Map.</b> The Map page uses OpenStreetMap services for place search and map pictures (see “The map” below).</li>
 <li><b>Linked sites.</b> Resources open on other websites that have their own privacy practices.</li>
 </ul>
 <h2>The AI companion (Ari)</h2>
 <p>When you send a message to Ari, the text is sent to a server run for this project and then to Claude, an AI model from Anthropic, to write a reply. This page does not store your messages, and the project’s server is set up not to log them. Anthropic processes them under its own privacy policy. Please do not share anything you would not want an AI service to process, such as full names, addresses or medical record details. If you use voice input, your browser’s speech service may send your audio to its provider. Messages that mention self-harm, abuse or immediate danger get a fixed safety message and are not sent to the AI.</p>
 <p>The companion is meant for adults. If you are under 18, please do not use it without a trusted adult. It can make mistakes, so check anything important with a qualified professional.</p>
+<h2>The map</h2>
+<p>The Map page works without an account and this site saves nothing you type. To find a place, the text you enter is sent to OpenStreetMap’s Nominatim search service, and the map pictures are loaded from OpenStreetMap’s servers, so OpenStreetMap receives your address and what you searched. The button “Use my location” asks your device for its location only when you press it, and sends those coordinates to the same service to work out the country. See <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap’s privacy policy</a>.</p>
 <h2>The crawler</h2>
 <p>SpectrumHubBot reads only public pages, follows each site’s robots.txt rules, waits between requests, does not visit forums or social media, and collects no personal data. Site owners can ask us to stop at the email below.</p>
 <h2>Contact</h2>
@@ -331,6 +334,57 @@ priv = f"""<section class="heroplain"><h1>Privacy and safety</h1>
 </section>"""
 shell(f"Privacy and safety | {NAME}", f"How {NAME} handles your information, what is stored on your device, how the AI companion works, and where to find urgent help.", "privacy.html", priv, None, 0)
 add("privacy.html", "0.4")
+
+# ---------------------------------------------------------------- map
+from urllib.parse import quote as _q
+_types = [("", "All types"), ("organization", "Organizations"), ("clinic", "Clinics and centers"), ("support", "Support groups"), ("social", "Social spaces and clubs"), ("school", "Schools and programs")]
+_opts = "".join(f'<option value="{v}">{e(l)}</option>' for v, l in _types)
+_mail = f"mailto:{EMAIL}?subject=" + _q("Suggest a place for the Spectrum Hub map") + "&body=" + _q("Name:\nType (organization, clinic or center, support group, social space or club, school or program):\nCity and country:\nWebsite:\nWhy it helps:\n")
+MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+#hubmap input,#hubmap select{font:inherit;color:var(--ink);background:var(--surface);border:var(--bw) solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;max-width:100%}
+#hubmap label{display:block;font-weight:700;margin:12px 0 4px}
+#hubmap .mrow{display:flex;flex-wrap:wrap;gap:8px}
+#hubmap #mplace{flex:1 1 240px}
+#hubmap button,.mlink{font:inherit}
+#hubmap .mrow button{min-height:44px;padding:8px 18px;border-radius:12px;border:var(--bw) solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}
+#hubmap #mloc{background:var(--surface);color:var(--accent)}
+.mlink{background:none;border:0;padding:2px 0;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:32px}
+.mgrid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:900px){.mgrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.mmapcol{position:sticky;top:12px}}
+#mapview{height:440px;border:var(--bw) solid var(--line);border-radius:18px;position:relative;z-index:0;isolation:isolate}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mitem{background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:12px 14px}
+.mhere{background:#f5d58a;border:3px solid #1f2b33;border-radius:50%;box-sizing:border-box}
+.mitem h4{margin:0 0 4px}.mitem p{margin:4px 0}
+#mhead:focus{outline:2px solid var(--accent);outline-offset:4px}
+</style>"""
+map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources near you</h1>
+<p class="lede">Type a city, town or postcode anywhere in the world to see the closest listed places. The map is new and starts small, so many areas have no listings yet.</p></section>
+<section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search">
+<form id="mq" role="search" aria-label="Find places near you">
+<label for="mplace">City, town or postcode</label>
+<div class="mrow"><input id="mplace" type="search" autocomplete="off" placeholder="For example: Libreville, Gabon"><button type="submit">Search</button><button type="button" id="mloc">Use my location</button></div>
+<label for="mtype">Type of place</label>
+<select id="mtype">{_opts}</select>
+</form>
+<p class="nt" id="mcount" style="margin:8px 0 0"></p>
+<p id="mstat" role="status" aria-live="polite" style="margin:8px 0 0"></p>
+<div id="mpick"></div>
+</section>
+<div class="mgrid">
+<section aria-labelledby="mhead"><h2 id="mhead" tabindex="-1">Results</h2><div id="mres"><p class="nt">Search for a place to see the closest listings. Until then, every pin on the map is a listed place.</p></div></section>
+<div class="mmapcol"><div id="mapview" role="region" aria-label="Map of listed places. The same places are listed as text in the results."></div></div>
+</div>
+<section class="card" style="margin-top:16px"><h2>Before you search</h2>
+<p>Your search text goes to OpenStreetMap’s Nominatim service, and the map pictures come from OpenStreetMap, so they receive your address and what you typed. This site stores nothing. “Use my location” runs only when you press it. <a href="privacy.html">Read more</a>.</p>
+<p>A listing is not an endorsement and has not been checked for quality, cost or whether it accepts new people. Pins marked approximate show the city centre, not the address. Please confirm details with the organization.</p>
+<h2>Know a place that should be here?</h2>
+<p>Resource centers, clinics, support groups, book clubs and social spaces are all welcome, in any country. <a href="{_mail}">Email a suggestion</a> with the name, city, country and website. A person on the team reads each one before it is added.</p></section>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="assets/map.js"></script>"""
+shell(f"Resource map | {NAME}", f"Find autism resource centers, clinics, support groups and social spaces near any city or postcode in the world on the {NAME} map.", "map.html", map_body, None, 0)
+add("map.html", "0.7")
 
 # ---------------------------------------------------------------- 404
 shell(f"Page not found | {NAME}", "This page could not be found.", "404.html",
@@ -341,7 +395,7 @@ def group(prefix, title):
     items = [(p, TITLES[p]) for p in sorted(TITLES) if p.startswith(prefix) and p != prefix + "index.html"]
     head = f'<li><a href="{prefix}index.html">{e(title)}</a></li>' if (prefix + "index.html") in TITLES else ""
     return f'<section class="card" style="margin-top:16px"><h2>{e(title)}</h2><ul>{head}' + "".join(f'<li><a href="{p}">{e(t)}</a></li>' for p, t in items) + "</ul></section>"
-main_links = '<section class="card" style="margin-top:16px"><h2>Main pages</h2><ul><li><a href="index.html">Search all resources</a></li><li><a href="index.html#companion">Talk it through with Ari</a></li><li><a href="glossary.html">Plain-language glossary</a></li><li><a href="about.html">About and contact</a></li><li><a href="privacy.html">Privacy and safety</a></li></ul></section>'
+main_links = '<section class="card" style="margin-top:16px"><h2>Main pages</h2><ul><li><a href="index.html">Search all resources</a></li><li><a href="map.html">Resource map</a></li><li><a href="index.html#companion">Talk it through with Ari</a></li><li><a href="glossary.html">Plain-language glossary</a></li><li><a href="about.html">About and contact</a></li><li><a href="privacy.html">Privacy and safety</a></li></ul></section>'
 sm_body = ('<section class="heroplain"><h1>Site map</h1><p class="lede">Every page on the site, in one place.</p></section>' + main_links
            + group("topics/", "Topics") + group("start/", "Where to start") + group("community/", "Communities") + group("regions/", "Places")
            + '<p style="margin-top:20px">Search engines can read the <a href="sitemap.xml">XML site map</a>.</p>')
@@ -367,7 +421,7 @@ nos = ('<noscript><section class="card"><h2>Browse without JavaScript</h2><p>The
 src = block(src, "noscript", nos, '<main class="wrap" id="main">')
 links = ('<nav aria-label="About" style="margin-bottom:8px"><a href="about.html">About and contact</a> · <a href="privacy.html">Privacy and safety</a> · '
          '<a href="glossary.html">Glossary</a> · <a href="topics/index.html">Topics</a> · <a href="start/index.html">Start here</a> · '
-         '<a href="community/index.html">Communities</a> · <a href="sitemap.html">Site map</a></nav>')
+         '<a href="community/index.html">Communities</a> · <a href="map.html">Map</a> · <a href="sitemap.html">Site map</a></nav>')
 if "<!--footerlinks-start-->" in src:
     src = block(src, "footerlinks", links, "")
 else:
