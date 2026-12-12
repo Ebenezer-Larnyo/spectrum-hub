@@ -19,6 +19,10 @@
     (kids || []).forEach(function (c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
+  function short(name, n) {  // first few parts plus the country (last part), so a bare postcode is easy to check
+    var p = String(name).split(',').map(function (x) { return x.trim(); });
+    return p.length <= n ? p.join(', ') : p.slice(0, n).join(', ') + ', ' + p[p.length - 1];
+  }
   function say(msg) { status.textContent = msg; }
   function km(a, b, c, d) {
     var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
@@ -37,7 +41,7 @@
       el('p', {'class': 'nt', text: meta.join(' · ')}),
       el('p', {text: p.summary})
     ]);
-    if (p.precision === 'city') li.appendChild(el('p', {'class': 'nt', text: 'Pin is approximate (city level). Check the website for the address.'}));
+    if (p.precision === 'city' || p.precision === 'area') li.appendChild(el('p', {'class': 'nt', text: 'Pin is approximate. Check the website for the address.'}));
     return li;
   }
   function group(title, items, withDist) {
@@ -89,12 +93,12 @@
   }
 
   function choose(r, others) {
-    state = {lat: +r.lat, lon: +r.lon, cc: ((r.address && r.address.country_code) || '').toUpperCase(), label: String(r.display_name).split(',').slice(0, 2).join(',').trim()};
+    state = {lat: +r.lat, lon: +r.lon, cc: ((r.address && r.address.country_code) || '').toUpperCase(), label: short(r.display_name, 2)};
     pick.textContent = '';
     if (others && others.length) {
       var row = el('p', {'class': 'nt'}, ['Not the right place? ']);
       others.forEach(function (o) {
-        var b = el('button', {type: 'button', 'class': 'mlink', text: String(o.display_name).split(',').slice(0, 3).join(',')});
+        var b = el('button', {type: 'button', 'class': 'mlink', text: short(o.display_name, 3)});
         b.addEventListener('click', function () { choose(o, []); });
         row.appendChild(b); row.appendChild(document.createTextNode(' '));
       });
