@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "total": 308,
+ "total": 311,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 47,
+   "pages": 49,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 16,
+   "pages": 18,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -59,7 +59,7 @@
    "robots": "ok"
   },
   "UNM Autism Portal (Indigenous and Spanish-language resources)": {
-   "pages": 26,
+   "pages": 27,
    "robots": "ok"
   },
   "Seattle Children's Autism Blog": {
@@ -67,7 +67,7 @@
    "robots": "ok"
   },
   "Indiana Resource Center for Autism": {
-   "pages": 24,
+   "pages": 22,
    "robots": "ok"
   },
   "AFIRM, UNC Frank Porter Graham Child Development Institute": {
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 20,
+  "black": 22,
   "latino": 5,
   "asian": 5,
   "indigenous": 9,

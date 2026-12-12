@@ -254,8 +254,8 @@
   ],
   "cats": [
    "caregivers",
-   "daily",
-   "signs"
+   "signs",
+   "daily"
   ],
   "regions": [
    "us"
@@ -541,7 +541,8 @@
    "professionals"
   ],
   "cats": [
-   "signs"
+   "signs",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -742,8 +743,8 @@
    "professionals"
   ],
   "cats": [
-   "signs",
    "caregivers",
+   "signs",
    "diagnosis"
   ],
   "regions": [
@@ -846,8 +847,8 @@
    "professionals"
   ],
   "cats": [
-   "diagnosis",
-   "signs"
+   "signs",
+   "diagnosis"
   ],
   "regions": [
    "us"
@@ -928,8 +929,8 @@
   ],
   "cats": [
    "diagnosis",
-   "daily",
-   "signs"
+   "signs",
+   "daily"
   ],
   "regions": [
    "us"
@@ -969,8 +970,7 @@
    "professionals"
   ],
   "cats": [
-   "signs",
-   "diagnosis"
+   "signs"
   ],
   "regions": [
    "us"
@@ -1115,7 +1115,8 @@
    "professionals"
   ],
   "cats": [
-   "care"
+   "care",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -1155,8 +1156,7 @@
    "caregivers"
   ],
   "cats": [
-   "diagnosis",
-   "daily"
+   "signs"
   ],
   "regions": [
    "uk"
@@ -1355,7 +1355,8 @@
   ],
   "cats": [
    "advocacy",
-   "daily"
+   "diagnosis",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -1458,24 +1459,6 @@
   "checked": "2026-12-12"
  },
  {
-  "title": "Blog - Autistic Self Advocacy Network",
-  "url": "https://autisticadvocacy.org/category/blog",
-  "source": "Autistic Self Advocacy Network",
-  "tier": "nonprofit",
-  "audience": [
-   "adults"
-  ],
-  "cats": [
-   "advocacy"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "The ASAN blog includes personal stories of acceptance, self-advocacy, and community, with a particular focus on showing the lived impact of our work.",
-  "checked": "2026-12-12"
- },
- {
   "title": "Accessibility - Autistic Self Advocacy Network",
   "url": "https://autisticadvocacy.org/accessibility",
   "source": "Autistic Self Advocacy Network",
@@ -1503,8 +1486,7 @@
   ],
   "cats": [
    "advocacy",
-   "daily",
-   "local"
+   "daily"
   ],
   "regions": [
    "us"
@@ -1560,8 +1542,8 @@
   ],
   "cats": [
    "advocacy",
-   "daily",
-   "tech"
+   "caregivers",
+   "daily"
   ],
   "regions": [
    "us"
@@ -1599,7 +1581,8 @@
    "adults"
   ],
   "cats": [
-   "advocacy"
+   "advocacy",
+   "daily"
   ],
   "regions": [
    "us"
@@ -1730,6 +1713,7 @@
    "adults"
   ],
   "cats": [
+   "signs",
    "advocacy"
   ],
   "regions": [
@@ -1776,6 +1760,25 @@
   ],
   "focus": [],
   "summary": "As A.J. Odasso writes in this anthology: \"You spend a lot of time wondering what's wrong without ever knowing why.\"",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Navigating College: A Handbook on Self Advocacy - Autistic Self Advocacy Network",
+  "url": "https://autisticadvocacy.org/book/navigating-college",
+  "source": "Autistic Self Advocacy Network",
+  "tier": "nonprofit",
+  "audience": [
+   "adults"
+  ],
+  "cats": [
+   "advocacy",
+   "daily"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Leaving high school and going to college is complicated for everyone. But if you're a student on the autism spectrum who is about to enter higher education for the first time, it might be a little bit more complicated for you. Maybe you're ",
   "checked": "2026-12-12"
  },
  {
@@ -1924,26 +1927,6 @@
   "checked": "2026-12-12"
  },
  {
-  "title": "Contact Us | Autism Society",
-  "url": "https://autismsociety.org/contact-us",
-  "source": "Autism Society of America",
-  "tier": "nonprofit",
-  "audience": [
-   "adults",
-   "caregivers"
-  ],
-  "cats": [
-   "local",
-   "diagnosis"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "The Autism Society of America's National Helpline is a helpful way to learn about resources and services in your local area to support.",
-  "checked": "2026-12-12"
- },
- {
   "title": "Autism Is | Autism Acceptance Month | Autism Society",
   "url": "https://autismsociety.org/autismis",
   "source": "Autism Society of America",
@@ -1972,7 +1955,7 @@
    "caregivers"
   ],
   "cats": [
-   "local"
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -1992,8 +1975,8 @@
    "professionals"
   ],
   "cats": [
-   "diagnosis",
    "signs",
+   "diagnosis",
    "caregivers"
   ],
   "regions": [
@@ -2023,27 +2006,6 @@
   "checked": "2026-12-12"
  },
  {
-  "title": "Blog | Autism Society",
-  "url": "https://autismsociety.org/blog",
-  "source": "Autism Society of America",
-  "tier": "nonprofit",
-  "audience": [
-   "adults",
-   "caregivers"
-  ],
-  "cats": [
-   "advocacy",
-   "local",
-   "caregivers"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "Stay connected with the latest news and updates from the Autism Society.",
-  "checked": "2026-12-12"
- },
- {
   "title": "Vaccine Education Initiative | Autism Society",
   "url": "https://autismsociety.org/resources/covid-19-support",
   "source": "Autism Society of America",
@@ -2065,8 +2027,8 @@
   "checked": "2026-12-12"
  },
  {
-  "title": "The Autism Society of America Partners with Internet Matters among other organizations to conduct a Neurodiversity in Gaming Survey | Autism Society",
-  "url": "https://autismsociety.org/the-autism-society-of-america-partners-with-internet-matters-among-other-organizations-to-conduct-a-neurodiversity-in-gaming-survey",
+  "title": "The Autism Society of America Welcomes New Board Members to Strengthen Support Across the Lifespan | Autism Society",
+  "url": "https://autismsociety.org/the-autism-society-of-america-welcomes-new-board-members",
   "source": "Autism Society of America",
   "tier": "nonprofit",
   "audience": [
@@ -2075,18 +2037,19 @@
   ],
   "cats": [
    "advocacy",
-   "caregivers"
+   "caregivers",
+   "daily"
   ],
   "regions": [
    "us"
   ],
   "focus": [],
-  "summary": "The Autism Society of America is excited to work with Internet Matters on their Neurodiversity in Gaming project in partnership with Roblox, Autism Alliance (UK), Autistica (UK) and Ambitious about Autism (UK).",
+  "summary": "Rockville, MD, January 13, 2026 – The Autism Society of America is pleased to announce the appointment of three distinguished new members to its Board […]",
   "checked": "2026-12-12"
  },
  {
-  "title": "The Autism Society of America Welcomes New Board Members to Expand Mission and Vision | Autism Society",
-  "url": "https://autismsociety.org/the-autism-society-of-america-welcomes-new-board-members-to-expand-mission-and-vision",
+  "title": "Autism BrainNet Shares Five Discoveries About Autism Spectrum Disorder",
+  "url": "https://autismsociety.org/autism-brainnet-shares-five-discoveries-about-autism-spectrum-disorder",
   "source": "Autism Society of America",
   "tier": "nonprofit",
   "audience": [
@@ -2094,24 +2057,44 @@
    "caregivers"
   ],
   "cats": [
-   "advocacy",
-   "caregivers"
+   "care",
+   "signs"
   ],
   "regions": [
    "us"
   ],
   "focus": [],
-  "summary": "Rockville, MD, February 20, 2026 – The Autism Society of America is pleased to announce the appointment of two distinguished new members to its Board […]",
+  "summary": "The brain is the primary organ affected in ASD, and by investigating how it develops and functions in autistic people, scientists can better understand ASD causes and mechanisms, and find potential targets for treatment.",
   "checked": "2026-12-12"
  },
  {
-  "title": "Press Release: The Autism Society of America Welcomes Vipin Gopal and Kait Ries as New Members of the National Board of Directors | Autism Society",
-  "url": "https://autismsociety.org/the-autism-society-of-america-is-thrilled-to-announce-the-appointment-of-vipin-gopal-and-kait-ries-to-our-esteemed-national-board-of-directors-their-dedication-and-expertise-will-further-strengthen-o",
+  "title": "December 2021 Toolkit: Holiday Resources | Autism Society",
+  "url": "https://autismsociety.org/december-2021-toolkit-holiday-resources",
   "source": "Autism Society of America",
   "tier": "nonprofit",
   "audience": [
    "adults",
    "caregivers"
+  ],
+  "cats": [
+   "local"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Our December Toolkit focuses on year-end giving and impact, and offers helpful tips to navigate the holidays.",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Statement from the Autism Society of America on Vaccine Safety and Efficacy | Autism Society",
+  "url": "https://autismsociety.org/statement-from-the-autism-society-of-america-on-vaccine-safety-and-efficacy",
+  "source": "Autism Society of America",
+  "tier": "nonprofit",
+  "audience": [
+   "adults",
+   "caregivers",
+   "professionals"
   ],
   "cats": [
    "signs"
@@ -2120,12 +2103,12 @@
    "us"
   ],
   "focus": [],
-  "summary": "The Autism Society of America is thrilled to announce the appointment of Vipin Gopal and Kait Ries to our esteemed National Board of Directors. Their dedication and expertise will further strengthen our mission to create connections, empowe",
+  "summary": "Rockville, MD, December 6, 2024 — Statement from the Autism Society of America on Vaccine Safety and Efficacy The Autism Society of America strongly supports […]",
   "checked": "2026-12-12"
  },
  {
-  "title": "Statement of the Autism Society of America upon Bipartisan Passage of the Autism CARES Act of 2024 in the Senate HELP Committee | Autism Society",
-  "url": "https://autismsociety.org/statement-of-the-autism-society-of-america-upon-bipartisan-passage-of-the-autism-cares-act-of-2024-in-the-senate-help-committee",
+  "title": "New Year, New Beginnings: Information and Resources for 2020",
+  "url": "https://autismsociety.org/new-year-new-beginnings-information-and-resources-for-2020",
   "source": "Autism Society of America",
   "tier": "nonprofit",
   "audience": [
@@ -2133,14 +2116,35 @@
    "caregivers"
   ],
   "cats": [
-   "signs",
-   "advocacy"
+   "daily",
+   "caregivers",
+   "signs"
   ],
   "regions": [
    "us"
   ],
   "focus": [],
-  "summary": "The Autism Society of America applauds lead sponsors, Senators Ben Ray Luján (D-MN) and Susan Collins (R-ME), and the rest of the Senate Health, Education, Labor, and Pensions (HELP) Committee for its bipartisan passage of the Autism Collab",
+  "summary": "Happy 2020! As we enter a new year and new decade, the Autism Society knew it was important to focus on providing resources and […]",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Building Independence and Safety: Verizon and the Autism Society of America Partner for a Game-Changing Tool | Autism Society",
+  "url": "https://autismsociety.org/building-independence-and-safety-verizon-and-the-autism-society-of-america-partner-for-a-game-changing-tool",
+  "source": "Autism Society of America",
+  "tier": "nonprofit",
+  "audience": [
+   "adults",
+   "caregivers"
+  ],
+  "cats": [
+   "local",
+   "caregivers"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Disclosure can be a Catch-22 for Autistic adults: Many employers encourage employees to bring their whole selves to work, but when Autistic people do that, we often encounter unintentional bias because of misconceptions spread by media or n",
   "checked": "2026-12-12"
  },
  {
@@ -2175,7 +2179,8 @@
    "caregivers"
   ],
   "cats": [
-   "advocacy"
+   "advocacy",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -2235,7 +2240,8 @@
    "caregivers"
   ],
   "cats": [
-   "caregivers"
+   "caregivers",
+   "advocacy"
   ],
   "regions": [
    "us"
@@ -2254,8 +2260,8 @@
    "caregivers"
   ],
   "cats": [
-   "daily",
-   "care"
+   "care",
+   "daily"
   ],
   "regions": [
    "us"
@@ -2490,26 +2496,6 @@
   "checked": "2026-12-12"
  },
  {
-  "title": "Celebrating Thomas Hassell, Recipient of the 2026 David Joyce Self-Advocate of the Year Award | Autism Society",
-  "url": "https://autismsociety.org/celebrating-thomas-hassell-recipient-of-the-2026-david-joyce-self-advocate-of-the-year-award",
-  "source": "Autism Society of America",
-  "tier": "nonprofit",
-  "audience": [
-   "adults",
-   "caregivers"
-  ],
-  "cats": [
-   "advocacy",
-   "local"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "The Autism Society of America is proud to honor Thomas Hassell of Harrisburg, Pennsylvania, as the recipient of the 2026 David Joyce Self-Advocate of the Year Award.",
-  "checked": "2026-12-12"
- },
- {
   "title": "Autism Society of America AuQUA Life and A Safe Pool Join Forces to Advance Water Safety and Drowning Prevention | Autism Society",
   "url": "https://autismsociety.org/a-safepool-news",
   "source": "Autism Society of America",
@@ -2579,8 +2565,8 @@
   ],
   "cats": [
    "caregivers",
-   "daily",
-   "advocacy"
+   "advocacy",
+   "daily"
   ],
   "regions": [
    "us"
@@ -2641,7 +2627,8 @@
   ],
   "cats": [
    "caregivers",
-   "mental"
+   "mental",
+   "local"
   ],
   "regions": [
    "us"
@@ -2699,6 +2686,7 @@
    "caregivers"
   ],
   "cats": [
+   "advocacy",
    "signs"
   ],
   "regions": [
@@ -2706,6 +2694,26 @@
   ],
   "focus": [],
   "summary": "At the Autism Society of America, we believe in the power of stories to create connections and foster true acceptance. Today, we are thrilled to […]",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "The Autism Society of America Welcomes New Board Members to Expand Mission and Vision | Autism Society",
+  "url": "https://autismsociety.org/the-autism-society-of-america-welcomes-new-board-members-to-expand-mission-and-vision",
+  "source": "Autism Society of America",
+  "tier": "nonprofit",
+  "audience": [
+   "adults",
+   "caregivers"
+  ],
+  "cats": [
+   "advocacy",
+   "caregivers"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Rockville, MD, February 20, 2026 – The Autism Society of America is pleased to announce the appointment of two distinguished new members to its Board […]",
   "checked": "2026-12-12"
  },
  {
@@ -2726,6 +2734,46 @@
   ],
   "focus": [],
   "summary": "Wisconsin Autism Society Affiliates Unify to Expand Resources and Advocacy Across the State February 5, 2026 (Rockville, MD) – The Autism Society of America is […]",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Autism Society Statement on New Interagency Autism Coordinating Committee Appointments | Autism Society",
+  "url": "https://autismsociety.org/iacc-statement",
+  "source": "Autism Society of America",
+  "tier": "nonprofit",
+  "audience": [
+   "adults",
+   "caregivers"
+  ],
+  "cats": [
+   "local",
+   "caregivers"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Autism Society Statement on New Interagency Autism Coordinating Committee Appointments January, 30, 2026, Rockville, M.D.– On January 28, the U.S. Department of Health and Human […]",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Press Release: The Autism Society of America Awards Felicity House The Daniel Jordan Fiddle Foundation Leader in Adult Autism Award | Autism Society",
+  "url": "https://autismsociety.org/autism-society-announces-the-daniel-jordan-fiddle-foundation-leader-in-adult-autism-2025-award-recipient",
+  "source": "Autism Society of America",
+  "tier": "nonprofit",
+  "audience": [
+   "adults",
+   "caregivers"
+  ],
+  "cats": [
+   "local",
+   "caregivers"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "January 7, 2026, Rockville, MD — The Autism Society of America is pleased to announce Felicity House was named as the 2025 recipient of The […]",
   "checked": "2026-12-12"
  },
  {
@@ -2801,7 +2849,8 @@
   ],
   "cats": [
    "advocacy",
-   "caregivers"
+   "caregivers",
+   "diagnosis"
   ],
   "regions": [
    "us"
@@ -2843,6 +2892,7 @@
    "professionals"
   ],
   "cats": [
+   "caregivers",
    "signs"
   ],
   "regions": [
@@ -2862,8 +2912,8 @@
   ],
   "cats": [
    "tech",
-   "diagnosis",
-   "advocacy"
+   "advocacy",
+   "diagnosis"
   ],
   "regions": [
    "us"
@@ -2956,7 +3006,8 @@
    "caregivers"
   ],
   "cats": [
-   "tech"
+   "caregivers",
+   "local"
   ],
   "regions": [
    "us"
@@ -2975,8 +3026,8 @@
    "professionals"
   ],
   "cats": [
-   "care",
-   "tech"
+   "tech",
+   "care"
   ],
   "regions": [
    "us"
@@ -3034,7 +3085,8 @@
    "professionals"
   ],
   "cats": [
-   "caregivers"
+   "caregivers",
+   "local"
   ],
   "regions": [
    "us"
@@ -3131,32 +3183,14 @@
    "caregivers"
   ],
   "cats": [
-   "caregivers"
+   "caregivers",
+   "daily"
   ],
   "regions": [
    "us"
   ],
   "focus": [],
   "summary": "Learn how Santa Cares helps autistic children enjoy sensory-friendly visits with Santa and creates holiday memories for families.",
-  "checked": "2026-12-12"
- },
- {
-  "title": "Autism Speaks responds to the Texas v. Kennedy decision | Autism Speaks",
-  "url": "https://www.autismspeaks.org/advocacy-news/autism-speaks-responds-texas-v-kennedy-decision",
-  "source": "Autism Speaks",
-  "tier": "nonprofit",
-  "audience": [
-   "caregivers"
-  ],
-  "cats": [
-   "caregivers",
-   "local"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "Autism Speaks raises concerns about the Texas v. Kennedy decision and urges policymakers to protect access to community-based services and supports for people with disabilities.",
   "checked": "2026-12-12"
  },
  {
@@ -3289,9 +3323,9 @@
    "professionals"
   ],
   "cats": [
+   "signs",
    "daily",
-   "caregivers",
-   "signs"
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -3318,6 +3352,25 @@
   ],
   "focus": [],
   "summary": "Autism Speaks supports community programs that provide people with autism with fulfilling social and educational experiences through the Autism Speaks Local Impact Grant program. Click here to learn about River City Inclusive Gym, a recipie",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Reasons why eye contact can be hard for those on the spectrum | Autism Speaks",
+  "url": "https://www.autismspeaks.org/blog/reasons-why-eye-contact-can-be-hard-those-spectrum",
+  "source": "Autism Speaks",
+  "tier": "nonprofit",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "daily"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "\"For those reading this, you should never force someone into eye contact. Instead, meet them where they are and find a way to communicate best for them. \"",
   "checked": "2026-12-12"
  },
  {
@@ -3401,8 +3454,8 @@
    "professionals"
   ],
   "cats": [
-   "advocacy",
-   "caregivers"
+   "caregivers",
+   "advocacy"
   ],
   "regions": [
    "us"
@@ -3446,8 +3499,9 @@
    "caregivers"
   ],
   "cats": [
-   "advocacy",
-   "caregivers"
+   "mental",
+   "care",
+   "advocacy"
   ],
   "regions": [
    "us"
@@ -3489,7 +3543,8 @@
    "caregivers"
   ],
   "cats": [
-   "caregivers"
+   "caregivers",
+   "diagnosis"
   ],
   "regions": [
    "us"
@@ -3533,8 +3588,8 @@
   ],
   "cats": [
    "advocacy",
-   "caregivers",
-   "signs"
+   "signs",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -3624,6 +3679,7 @@
   ],
   "cats": [
    "caregivers",
+   "care",
    "advocacy"
   ],
   "regions": [
@@ -3669,7 +3725,6 @@
   ],
   "cats": [
    "caregivers",
-   "local",
    "advocacy"
   ],
   "regions": [
@@ -3728,6 +3783,54 @@
   "checked": "2026-12-12"
  },
  {
+  "title": "Rising Together—Inclusion, and the Power of Support - Autism in Black Inc",
+  "url": "https://www.autisminblack.org/podcast/rising-together-inclusion-and-the-power-of-support",
+  "source": "Autism in Black",
+  "tier": "community",
+  "audience": [
+   "adults",
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "caregivers",
+   "advocacy",
+   "daily"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "black"
+  ],
+  "summary": "Welcome to the Autism in Black Podcast, hosted by Maria Davis-Pierre, LMHC. In this episode, we’re joined by Mark Ingrassia, an educator, advocate, and parent coach with 37 years of experience supporting children and families—30 of those ye",
+  "checked": "2026-12-12"
+ },
+ {
+  "title": "Community Page",
+  "url": "https://www.autisminblack.org/membership",
+  "source": "Autism in Black",
+  "tier": "community",
+  "audience": [
+   "adults",
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "caregivers",
+   "signs",
+   "advocacy"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [
+   "black"
+  ],
+  "summary": "Autism in black Community Sign Up",
+  "checked": "2026-12-12"
+ },
+ {
   "title": "Home",
   "url": "https://www.aut2know.co.za/",
   "source": "Autism South Africa",
@@ -3781,6 +3884,7 @@
   ],
   "cats": [
    "care",
+   "signs",
    "daily"
   ],
   "regions": [
@@ -3823,9 +3927,7 @@
    "professionals"
   ],
   "cats": [
-   "local",
-   "caregivers",
-   "advocacy"
+   "daily"
   ],
   "regions": [
    "za"
@@ -3845,8 +3947,9 @@
    "professionals"
   ],
   "cats": [
-   "diagnosis",
-   "care"
+   "care",
+   "daily",
+   "diagnosis"
   ],
   "regions": [
    "za"
@@ -3866,8 +3969,8 @@
   ],
   "cats": [
    "caregivers",
-   "diagnosis",
-   "advocacy"
+   "care",
+   "daily"
   ],
   "regions": [
    "za"
@@ -3908,8 +4011,8 @@
   ],
   "cats": [
    "caregivers",
-   "care",
-   "advocacy"
+   "diagnosis",
+   "care"
   ],
   "regions": [
    "za"
@@ -3928,8 +4031,8 @@
    "caregivers"
   ],
   "cats": [
-   "caregivers",
-   "diagnosis"
+   "diagnosis",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -4372,6 +4475,26 @@
   "checked": "2026-12-12"
  },
  {
+  "title": "Storytelling Project – Autism Portal",
+  "url": "https://cdd.health.unm.edu/autismportal/2023/02/03/storytelling-project",
+  "source": "UNM Autism Portal (Indigenous and Spanish-language resources)",
+  "tier": "academic",
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "caregivers",
+   "daily"
+  ],
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "summary": "Link: Download Documen t",
+  "checked": "2026-12-12"
+ },
+ {
   "title": "The Autism Blog - Seattle Children's",
   "url": "https://www.seattlechildrens.org/clinics/autism-center/the-autism-blog",
   "source": "Seattle Children's Autism Blog",
@@ -4446,7 +4569,7 @@
   "cats": [
    "daily",
    "caregivers",
-   "care"
+   "signs"
   ],
   "regions": [
    "us"
@@ -4582,8 +4705,7 @@
   ],
   "cats": [
    "caregivers",
-   "daily",
-   "tech"
+   "daily"
   ],
   "regions": [
    "us"
@@ -4698,7 +4820,8 @@
   ],
   "cats": [
    "daily",
-   "advocacy"
+   "advocacy",
+   "diagnosis"
   ],
   "regions": [
    "us"
@@ -4933,7 +5056,8 @@
   ],
   "cats": [
    "caregivers",
-   "daily"
+   "daily",
+   "signs"
   ],
   "regions": [
    "us"
@@ -4972,8 +5096,8 @@
    "professionals"
   ],
   "cats": [
-   "care",
    "caregivers",
+   "care",
    "daily"
   ],
   "regions": [
@@ -4992,8 +5116,8 @@
    "caregivers"
   ],
   "cats": [
-   "diagnosis",
    "caregivers",
+   "diagnosis",
    "mental"
   ],
   "regions": [
@@ -5013,6 +5137,7 @@
   ],
   "cats": [
    "caregivers",
+   "diagnosis",
    "daily"
   ],
   "regions": [
@@ -5076,7 +5201,7 @@
   "cats": [
    "diagnosis",
    "daily",
-   "mental"
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -5112,8 +5237,8 @@
    "caregivers"
   ],
   "cats": [
-   "diagnosis",
    "signs",
+   "diagnosis",
    "caregivers"
   ],
   "regions": [
@@ -5153,8 +5278,8 @@
   ],
   "cats": [
    "caregivers",
-   "signs",
-   "care"
+   "care",
+   "signs"
   ],
   "regions": [
    "us"
@@ -5173,7 +5298,8 @@
   ],
   "cats": [
    "caregivers",
-   "mental"
+   "mental",
+   "daily"
   ],
   "regions": [
    "us"
@@ -5192,6 +5318,7 @@
    "professionals"
   ],
   "cats": [
+   "advocacy",
    "daily"
   ],
   "regions": [
@@ -5249,7 +5376,8 @@
    "professionals"
   ],
   "cats": [
-   "advocacy"
+   "advocacy",
+   "caregivers"
   ],
   "regions": [
    "us"
@@ -5307,8 +5435,8 @@
    "caregivers"
   ],
   "cats": [
-   "daily",
    "caregivers",
+   "daily",
    "care"
   ],
   "regions": [
@@ -5773,7 +5901,8 @@
   ],
   "cats": [
    "diagnosis",
-   "caregivers"
+   "caregivers",
+   "signs"
   ],
   "regions": [
    "us"
@@ -5834,8 +5963,8 @@
   ],
   "cats": [
    "caregivers",
-   "mental",
-   "daily"
+   "daily",
+   "mental"
   ],
   "regions": [
    "us"
@@ -5854,8 +5983,8 @@
    "professionals"
   ],
   "cats": [
-   "signs",
-   "caregivers"
+   "caregivers",
+   "signs"
   ],
   "regions": [
    "us"
@@ -5883,27 +6012,6 @@
   ],
   "focus": [],
   "summary": "This page documents providers who diagnose, assess, and/or treat an autism spectrum disorder but also provide options for those who have or are suspected of having a mental illness.",
-  "checked": "2026-12-12"
- },
- {
-  "title": "Work With Us: CARAFE Research Lab: Training Opportunities: Indiana Resource Center for Autism: Indiana University Bloomington",
-  "url": "https://www.iidc.indiana.edu/irca/training-opportunities/research/work-with-us.html",
-  "source": "Indiana Resource Center for Autism",
-  "tier": "academic",
-  "audience": [
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "tech",
-   "daily",
-   "local"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "Work With Us",
   "checked": "2026-12-12"
  },
  {
@@ -5987,27 +6095,6 @@
   ],
   "focus": [],
   "summary": "This is a feed of the visual support collection about structured task examples from the TEACCH® training.",
-  "checked": "2026-12-12"
- },
- {
-  "title": "Learn About Autism",
-  "url": "https://www.iidc.indiana.edu/irca/resources/learn-about-autism/index.html",
-  "source": "Indiana Resource Center for Autism",
-  "tier": "academic",
-  "audience": [
-   "caregivers",
-   "professionals"
-  ],
-  "cats": [
-   "diagnosis",
-   "signs",
-   "caregivers"
-  ],
-  "regions": [
-   "us"
-  ],
-  "focus": [],
-  "summary": "This page provide information about early detection, obtaining a diagnosis - for children, adolescents and adults, and how to tell a child about their diagnosis.",
   "checked": "2026-12-12"
  },
  {
@@ -6103,8 +6190,8 @@
   ],
   "cats": [
    "caregivers",
-   "tech",
-   "daily"
+   "mental",
+   "tech"
   ],
   "regions": [
    "us"
@@ -6124,8 +6211,8 @@
    "professionals"
   ],
   "cats": [
-   "care",
-   "tech"
+   "caregivers",
+   "advocacy"
   ],
   "regions": [
    "us"
@@ -6144,8 +6231,8 @@
    "professionals"
   ],
   "cats": [
-   "caregivers",
    "signs",
+   "caregivers",
    "care"
   ],
   "regions": [
