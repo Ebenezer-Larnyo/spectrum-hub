@@ -177,6 +177,15 @@
    "country": "AU",
    "url": "https://www.amaze.org.au",
    "summary": "Victoria’s autism peak body, with information and support for autistic people and families."
+  },
+  {
+   "id": "who-autism",
+   "name": "World Health Organization: Autism",
+   "type": "organization",
+   "scope": "global",
+   "country": "",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders",
+   "summary": "Plain-language fact sheet on autism from the World Health Organization, useful in any country."
   }
  ]
 }
