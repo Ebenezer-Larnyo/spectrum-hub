@@ -246,7 +246,7 @@
     var all = places.filter(function (p) { return p.scope === 'local' && typeOk(p); }).concat((s.osm || []).filter(typeOk))
       .map(function (p) { return {p: p, d: km(s.lat, s.lon, p.lat, p.lon)}; }).sort(function (a, b) { return a.d - b.d; });
     var within = all.filter(function (x) { return x.d <= R; });
-    var near = within.length ? within.slice(0, limit) : all.slice(0, 3);
+    var near = within.length ? within.slice(0, limit) : all.slice(0, 5);
     var country = s.cc ? places.filter(function (p) { return p.scope === 'country' && p.country === s.cc && typeOk(p); }) : [];
 
     if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'card', role: 'status', text: 'Still searching OpenStreetMap for places near ' + s.label + '. Results appear below as they arrive.'}));

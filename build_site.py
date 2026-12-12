@@ -384,6 +384,8 @@ MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 #mhead:focus{outline:2px solid var(--accent);outline-offset:4px}
 #mhead:focus:not(:focus-visible){outline:none}
 </style>"""
+import hashlib as _hl
+_mapv = _hl.md5((pathlib.Path(__file__).resolve().parent / 'assets' / 'map.js').read_bytes()).hexdigest()[:10]
 map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources near you</h1>
 <p class="lede">Type a city, town or postcode anywhere in the world to see the closest listed places. The map is new and starts small, so many areas have no listings yet.</p></section>
 <section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search" data-deadline="30000" data-overpass="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter">
@@ -410,7 +412,7 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 <h2>Know a place that should be here?</h2>
 <p>Resource centers, clinics, support groups, book clubs and social spaces are all welcome, in any country. <a href="{_mail}">Email a suggestion</a> with the name, city, country and website. A person on the team reads each one before it is added.</p></section>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="assets/map.js"></script>"""
+<script src="assets/map.js?v={_mapv}"></script>"""
 shell(f"Resource map | {NAME}", f"Find autism resource centers, clinics, support groups and social spaces near any city or postcode in the world on the {NAME} map.", "map.html", map_body, None, 0)
 add("map.html", "0.7")
 
