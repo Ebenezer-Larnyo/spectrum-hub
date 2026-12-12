@@ -740,7 +740,7 @@ function setMode(m,fromMem){
   cs.mode=m;if(!fromMem)remember('mode',m);
   [].forEach.call(document.querySelectorAll('input[name=who]'),function(r){r.checked=r.value===m});
   $('log').innerHTML='';cs.hist=[];
-  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I can listen, talk things through, and point you to resources from the Hub. What would you like to talk about? There is no rush.');
+  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I can listen, talk things through, and point you to resources from the Hub. I’m not a person, a therapist or a doctor. What would you like to talk about? There is no rush.');
   $('msg').disabled=false;$('msg').placeholder='Type your message to Ari';
   var q=$('quick');q.innerHTML='';QUICK[m].forEach(function(t){var b=document.createElement('button');b.className='pref';b.type='button';b.textContent=t;b.onclick=function(){send(t)};q.appendChild(b)});
 }
@@ -849,7 +849,7 @@ if(memOn()){
 }
 buildNeeds();apply();render();avatar();buildAvForm();setChannel(cs.channel,true);renderMem();route();
 function intro(){
-  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. Who is here today? You can choose above, or just start typing. There is no rush.');
+  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I’m not a person, a therapist or a doctor. Who is here today? You can choose above, or just start typing. There is no rush.');
   var q=$('quick');q.innerHTML='';QUICK.both.forEach(function(t){var b=document.createElement('button');b.className='pref';b.type='button';b.textContent=t;b.onclick=function(){send(t)};q.appendChild(b)});
 }
 if(memOn()&&mem.mode)setMode(mem.mode,true);else intro();
