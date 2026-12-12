@@ -1,6 +1,6 @@
 {
- "date": "2026-12-11",
- "total": 299,
+ "date": "2026-12-12",
+ "total": 308,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 60,
+   "pages": 47,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 17,
+   "pages": 16,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -65,10 +65,26 @@
   "Seattle Children's Autism Blog": {
    "pages": 60,
    "robots": "ok"
+  },
+  "Indiana Resource Center for Autism": {
+   "pages": 24,
+   "robots": "ok"
+  },
+  "AFIRM, UNC Frank Porter Graham Child Development Institute": {
+   "pages": 7,
+   "robots": "ok"
+  },
+  "Sherlock Center on Disabilities, Rhode Island College": {
+   "pages": 2,
+   "robots": "ok"
+  },
+  "Association of University Centers on Disabilities": {
+   "pages": 2,
+   "robots": "ok"
   }
  },
  "by_focus": {
-  "black": 21,
+  "black": 20,
   "latino": 5,
   "asian": 5,
   "indigenous": 9,
