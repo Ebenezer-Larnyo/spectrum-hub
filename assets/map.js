@@ -78,7 +78,7 @@
     });
   }
   function around(r, lat, lon) { return '(around:' + (r * 1000) + ',' + lat + ',' + lon + ')'; }
-  function wrap(body) { return '[out:json][timeout:25];(' + body + ');out center tags 200;'; }
+  function wrap(body) { return '[out:json][timeout:15];(' + body + ');out center tags 200;'; }
   function qLatin(r, lat, lon) {
     var a = around(r, lat, lon);
     return wrap('nwr["name"~"' + LATIN + '",i]' + a + ';nwr["healthcare:speciality"~"autis",i]' + a + ';nwr["social_facility:for"~"autis",i]' + a + ';nwr["description"~"autis",i]' + a + ';');
@@ -94,12 +94,13 @@
   }
   function overpass(q, i) {
     if (i >= OVERPASS.length) return Promise.reject(new Error('no overpass'));
-    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 22000);
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 16000);
     return fetch(OVERPASS[i] + '?data=' + encodeURIComponent(q), {signal: c.signal}).then(function (r) {
       clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json();
     }).catch(function () { clearTimeout(t); return overpass(q, i + 1); });
   }
-  // Nominatim can also search OpenStreetMap by name inside a box. It is a second route to the same data, used when Overpass finds nothing or fails.
+  // Nominatim searches OpenStreetMap names from an index, so it answers fast even in big cities.
+  // Overpass scans names inside an area, which is slow in a large city, so it only looks near the place and adds to what Nominatim finds.
   function fromNominatim(r) {
     var ex = r.extratags || {}, name = r.name || String(r.display_name).split(',')[0];
     var cat = r.category || '';
@@ -108,49 +109,73 @@
       url: safeUrl(ex.website || ex['contact:website']), osmUrl: 'https://www.openstreetmap.org/' + r.osm_type + '/' + r.osm_id,
       address: String(r.display_name).split(',').slice(1, 4).join(',').trim(), phone: String(ex.phone || ex['contact:phone'] || '').slice(0, 40)};
   }
-  function nominatim(s, rKm, terms, token, acc) {
-    var dLat = rKm / 111, dLon = rKm / (111 * Math.max(0.2, Math.cos(s.lat * Math.PI / 180)));
-    var box = [s.lon - dLon, s.lat + dLat, s.lon + dLon, s.lat - dLat].map(function (x) { return x.toFixed(3); }).join(',');
-    var chain = Promise.resolve();
-    terms.forEach(function (term) {
-      chain = chain.then(function () {
-        if (token !== seq) return null;
-        return new Promise(function (ok) { setTimeout(ok, 1100); }).then(function () {  // Nominatim asks for at most one request per second
-          return get(GEO + '?format=jsonv2&limit=40&extratags=1&bounded=1&viewbox=' + box + '&q=' + encodeURIComponent(term));
-        }).then(function (list) { list.forEach(function (r) { var p = fromNominatim(r); if (p) acc(p); }); }, function () {});
-      });
-    });
-    return chain;
+  function labelFor(r) {
+    var a = r.address || {}, first = r.name || String(r.display_name).split(',')[0].trim();
+    var region = a.state || a.region || a.province || '', country = a.country || '';
+    var parts = [first, region, country].filter(function (x, i, arr) { return x && arr.indexOf(x) === i; });
+    return parts.length > 1 ? parts.join(', ') : short(r.display_name, 2);
   }
 
   function findOsm(s, token) {
     var lat = Math.round(s.lat * 100) / 100, lon = Math.round(s.lon * 100) / 100;  // about 1 km
-    function run(r) {
-      s.osmState = 'loading'; s.osmKm = r; s.osm = []; s.errors = 0; s.sent = 0;
-      var seen = {};
-      function add(p) { if (p && !seen[p.name + p.lat] && !duplicate(p)) { seen[p.name + p.lat] = 1; s.osm.push(p); } }
-      function step(q) {
-        if (token !== seq) return Promise.resolve();
-        s.sent++;
-        return overpass(q, 0).then(function (d) { (d.elements || []).forEach(function (e) { add(fromOsm(e)); }); if (token === seq) render(true); },
-          function () { s.errors++; });
+    var r = osmKm(), rO = Math.min(r, 30), rN = Math.min(r, 300), finished = false, pending = 2, deadline;
+    s.osmState = 'loading'; s.osmKm = r; s.osm = []; s.errors = 0; s.sent = 0; s.slow = false;
+
+    function add(p) {
+      if (!p) return;
+      var n = p.name.toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '');
+      for (var i = 0; i < s.osm.length; i++) {
+        var q = s.osm[i];
+        if (q.name.toLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, '') === n && km(q.lat, q.lon, p.lat, p.lon) < 0.3) {  // same place found twice: keep the fuller record
+          q.url = q.url || p.url; q.phone = q.phone || p.phone; q.address = q.address || p.address; return;
+        }
       }
-      step(qLatin(r, lat, lon)).then(function () { return step(qOther(r, lat, lon)); }).then(function () { return step(qRelated(r, lat, lon)); }).then(function () {
-        if (token !== seq) return;
-        var found = s.osm.filter(function (p) { return !p.related; }).length;
-        if (found === 0) return nominatim(s, Math.min(r, 100), ['autism', 'autisme', 'autismo'], token, add);
-      }).then(function () {
-        if (token !== seq) return;
-        if (s.errors === s.sent && !s.osm.length && r > 150) { run(150); return; }  // a very wide lookup can time out, so retry smaller
-        var auto = s.osm.filter(function (p) { return !p.related; }).length, rel = s.osm.length - auto;
-        s.osmState = (s.errors === s.sent && !s.osm.length) ? 'failed' : 'done';
-        s.osmNote = s.osmState === 'failed' ? 'The OpenStreetMap servers did not answer just now, so only places the team has listed are shown. Please try again in a minute.'
-          : 'OpenStreetMap check: ' + auto + ' autism-specific and ' + rel + ' related place' + (rel === 1 ? '' : 's') + ' found within ' + Math.round(r) + ' km' + (s.errors ? ' (part of the lookup did not answer, so there may be more)' : '') + '.';
-        render(true);
-      });
+      if (!duplicate(p)) s.osm.push(p);
     }
-    run(osmKm());
+    function finish(why) {
+      if (finished || token !== seq) return;
+      finished = true; clearTimeout(deadline);
+      var auto = s.osm.filter(function (p) { return !p.related; }).length, rel = s.osm.length - auto;
+      s.osmState = (s.errors >= s.sent && !s.osm.length) ? 'failed' : 'done';
+      s.osmNote = s.osmState === 'failed' ? 'The OpenStreetMap servers did not answer just now, so only places the team has listed are shown. Please try again in a minute.'
+        : 'OpenStreetMap check: ' + auto + ' autism-specific and ' + rel + ' related place' + (rel === 1 ? '' : 's') + ' found' + ((s.errors || why === 'slow') ? ' (part of the lookup was slow or did not answer, so there may be more)' : '') + '.';
+      render(true);
+    }
+    function settled() { if (--pending === 0) finish('done'); }
+
+    // route 1: Overpass, one lightweight query at a time
+    var chainO = Promise.resolve();
+    [qLatin(rO, lat, lon), qOther(rO, lat, lon), qRelated(Math.min(rO, 25), lat, lon)].forEach(function (q) {
+      chainO = chainO.then(function () {
+        if (finished || token !== seq) return;
+        s.sent++;
+        return overpass(q, 0).then(function (d) { (d.elements || []).forEach(function (e) { add(fromOsm(e)); }); if (!finished && token === seq) render(true); }, function () { s.errors++; });
+      });
+    });
+    chainO.then(settled, settled);
+
+    // route 2: Nominatim name search in a box around the place, one request per second as its usage policy asks
+    var dLat = rN / 111, dLon = rN / (111 * Math.max(0.2, Math.cos(s.lat * Math.PI / 180)));
+    var vb = [s.lon - dLon, s.lat + dLat, s.lon + dLon, s.lat - dLat].map(function (x) { return x.toFixed(3); }).join(',');
+    var chainN = Promise.resolve();
+    ['autism', 'autistic', 'neurodiversity', 'autismo', 'autisme', 'autismus'].forEach(function (term, i) {
+      chainN = chainN.then(function () {
+        if (finished || token !== seq) return;
+        return new Promise(function (ok) { setTimeout(ok, i ? 1100 : 0); }).then(function () {
+          if (finished || token !== seq) return;
+          s.sent++;
+          return get(GEO + '?format=jsonv2&limit=40&extratags=1&bounded=1&viewbox=' + box + '&q=' + encodeURIComponent(term)).then(function (list) {
+            list.forEach(function (x) { add(fromNominatim(x)); }); if (!finished && token === seq) render(true);
+          }, function () { s.errors++; });
+        });
+      });
+    });
+    chainN.then(settled, settled);
+
+    // never leave the page waiting: show what we have after a while
+    deadline = setTimeout(function () { s.slow = true; finish('slow'); }, +box0() || 30000);
   }
+  function box0() { return box.getAttribute('data-deadline'); }
 
   /* ---------- drawing ---------- */
   function popup(p) {
@@ -215,6 +240,7 @@
     var near = within.length ? within.slice(0, limit) : all.slice(0, 3);
     var country = s.cc ? places.filter(function (p) { return p.scope === 'country' && p.country === s.cc && typeOk(p); }) : [];
 
+    if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'card', role: 'status', text: 'Still searching OpenStreetMap for places near ' + s.label + '. Results appear below as they arrive.'}));
     if (near.length) results.appendChild(group(within.length ? 'Within ' + distLabel(R) + ' of ' + s.label : 'Nothing within ' + distLabel(R) + ' yet. The closest are:', near));
     if (within.length > limit) {
       var more = el('button', {type: 'button', 'class': 'mlink', text: 'Show more places (' + (within.length - limit) + ' more)'});
@@ -227,7 +253,6 @@
       wb.addEventListener('click', function () { distSel.value = wider.value; distSel.dispatchEvent(new Event('change')); });
       results.appendChild(el('p', {}, ['Only ' + within.length + ' found. ', wb]));
     }
-    if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'nt', text: 'Checking OpenStreetMap for more places nearby…'}));
     if (s.osmNote && s.osmState !== 'loading') results.appendChild(el('p', {'class': 'nt', text: s.osmNote}));
     if (country.length) results.appendChild(countryGroup(country));
     else {
@@ -259,7 +284,7 @@
   }
 
   function choose(r, others) {
-    state = {lat: +r.lat, lon: +r.lon, cc: ((r.address && r.address.country_code) || '').toUpperCase(), label: short(r.display_name, 2), osm: [], osmState: 'loading'};
+    state = {lat: +r.lat, lon: +r.lon, cc: ((r.address && r.address.country_code) || '').toUpperCase(), label: r.display_name === 'your location' ? 'your location' : labelFor(r), osm: [], osmState: 'loading'};
     limit = 8; pick.textContent = '';
     if (others && others.length) {
       var row = el('p', {'class': 'nt'}, ['Not the right place? ']);

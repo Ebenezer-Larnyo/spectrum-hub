@@ -386,10 +386,10 @@ MAPCSS = """<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 </style>"""
 map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources near you</h1>
 <p class="lede">Type a city, town or postcode anywhere in the world to see the closest listed places. The map is new and starts small, so many areas have no listings yet.</p></section>
-<section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search" data-overpass="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter">
+<section class="card" id="hubmap" data-geocoder="https://nominatim.openstreetmap.org/search" data-deadline="30000" data-overpass="https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter">
 <form id="mq" role="search" aria-label="Find places near you">
 <label for="mplace">City, town or postcode</label>
-<div class="mrow"><input id="mplace" type="search" autocomplete="off" placeholder="For example: Libreville, Gabon"><button type="submit">Search</button><button type="button" id="mloc">Use my location</button></div>
+<div class="mrow"><input id="mplace" type="search" autocomplete="off" placeholder="For example: Santa Barbara"><button type="submit">Search</button><button type="button" id="mloc">Use my location</button></div>
 <div class="mopts">
 <div><label for="mdist">How close</label>
 <select id="mdist"><option value="10">10 km (6 mi)</option><option value="25">25 km (16 mi)</option><option value="50">50 km (31 mi)</option><option value="100" selected>100 km (62 mi)</option><option value="300">300 km (186 mi)</option><option value="1000">1,000 km (621 mi)</option><option value="20000">Any distance</option></select></div>
