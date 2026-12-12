@@ -2,6 +2,16 @@
 // The API key lives here as a secret and is never sent to the browser.
 const MAX_PROMPT = 9000;
 
+// Models sometimes return the JSON as plain text, or with "\n" written out as two characters. Tidy both so the chat shows real line breaks.
+function tidy(s) {
+  return String(s || '').replace(/\\r\\n|\\n|\\r/g, '\n').replace(/\\t/g, ' ').replace(/\\"/g, '"').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function pullReply(text) {
+  const m = text.match(/"reply"\s*:\s*"((?:[^"\\]|\\[\s\S])*)/);
+  if (!m) return text;
+  try { return JSON.parse('"' + m[1] + '"'); } catch { return m[1]; }
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -37,7 +47,7 @@ export default {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: env.MODEL || 'claude-sonnet-5-5', max_tokens: 500, messages: [{ role: 'user', content: prompt }] }),
+      body: JSON.stringify({ model: env.MODEL || 'claude-sonnet-5-5', max_tokens: 700, messages: [{ role: 'user', content: prompt }] }),
     });
     if (!r.ok) return json({ error: 'upstream' }, 502);
     const data = await r.json();
@@ -45,9 +55,9 @@ export default {
     const cleaned = text.replace(/^```(?:json)?\s*|\s*```$/g, '');
     try {
       const o = JSON.parse(cleaned);
-      return json({ reply: String(o.reply || ''), resources: Array.isArray(o.resources) ? o.resources : [] });
+      return json({ reply: tidy(o.reply), resources: Array.isArray(o.resources) ? o.resources : [] });
     } catch {
-      return json({ reply: text, resources: [] });
+      return json({ reply: tidy(pullReply(cleaned)), resources: [] });
     }
   },
 };

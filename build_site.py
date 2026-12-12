@@ -135,7 +135,7 @@ def shell(title, desc, path, body, ld=None, depth=0, noindex=False):
 <main class="wrap" id="main">
 {body}
 </main>
-<footer><div class="wrap">{foot}{NAME} collects and sorts links from selected public autism sources. It does not independently verify or endorse them, and it does not give medical advice. Design by Dr. Ebenezer Larnyo, based on the recommendations of Larnyo, Nutakor, Addai-Dansoh and Nkrumah (2024), <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Frontiers in Psychiatry 15:1441349<span class="vh"> (opens in a new tab)</span></a>.</div></footer>
+<footer><div class="wrap">{foot}{NAME} collects links from selected public sources and does not verify them. It gives no medical advice. <a href="{root}privacy.html">Privacy and safety</a>. Design by Dr. Ebenezer Larnyo, based on the recommendations of Larnyo, Nutakor, Addai-Dansoh and Nkrumah (2024), <a href="https://doi.org/10.3389/fpsyt.2024.1441349" target="_blank" rel="noopener noreferrer">Frontiers in Psychiatry 15:1441349<span class="vh"> (opens in a new tab)</span></a>.</div></footer>
 {TOTOP}
 {MINI_JS}
 </body>
@@ -189,7 +189,7 @@ for i, label, rs in topics:
             + (f'<section class="card" style="margin-top:24px"><h2>Find places near you</h2><p>Type a city, town or postcode anywhere in the world and choose how close you want the results to be.</p><p><a href="../map.html">Open the resource map</a></p></section>' if i == "local" else "")
             + f'<h2 style="margin-top:28px">{len(rs)} {"resource" if len(rs) == 1 else "resources"}</h2>{resource_list(rs)}'
             + (f'<section class="card" style="margin-top:24px"><h2>Not sure where to start?</h2><ul>{gl}</ul></section>' if goals else "")
-            + '<p style="margin-top:24px">These links lead to other websites and are not medical advice. <a href="../glossary.html">New to the words? See the glossary.</a></p>')
+            + '<p style="margin-top:24px"><a href="../glossary.html">New to the words? See the glossary.</a></p>')
     shell(f"{label}: autism resources | {NAME}", f"{intro[:150].rstrip()} Links from selected public sources, collected in one place.".replace("  ", " ")[:300],
           f"topics/{i}.html", body, crumbs([("Home", ""), ("Topics", "topics/index.html"), (label, f"topics/{i}.html")]), 1)
     add(f"topics/{i}.html", "0.7")
@@ -203,7 +203,7 @@ add("topics/index.html", "0.8")
 for g in CONTENT["goals"]:
     rs = [r for r in DATA if g["need"] in r["cats"] and (not g.get("aud") or g["aud"] in r["audience"])]
     steps = "".join(f"<li>{e(a)}</li>" for a in g["acts"])
-    body = (f'<section class="heroplain"><p><a href="index.html">All starting points</a></p><h1>{e(g["label"])}</h1><p class="lede">Three small next steps. These are general ideas, not medical advice.</p></section>'
+    body = (f'<section class="heroplain"><p><a href="index.html">All starting points</a></p><h1>{e(g["label"])}</h1><p class="lede">Three small next steps.</p></section>'
             f'<section class="card" style="margin-top:20px"><ol style="max-width:68ch">{steps}</ol></section>'
             f'<h2 style="margin-top:28px">Resources that may help</h2>{resource_list(rs)}'
             f'<p style="margin-top:24px">' + (f'<a href="../topics/{g["need"]}.html">More on this topic</a> · ' if any(t[0] == g["need"] for t in topics) else '') + f'<a href="../index.html#companion">Talk it through with the AI companion</a> · <a href="../glossary.html">Glossary</a></p>')
@@ -212,7 +212,7 @@ for g in CONTENT["goals"]:
     add(f"start/{g['id']}.html", "0.7")
 cards = "".join(f'<li class="item"><h3><a href="{g["id"]}.html">{e(g["label"])}</a></h3><p>{e(g["acts"][0])}</p></li>' for g in CONTENT["goals"])
 shell(f"Where to start with autism | {NAME}", "Tell us what you are trying to do and get three small next steps, plus links to selected public autism resources.",
-      "start/index.html", f'<section class="heroplain"><h1>Where would you like to start?</h1><p class="lede">Choose what is closest to your situation. These are general ideas, not medical advice.</p></section><ul id="list" style="margin-top:24px">{cards}</ul>',
+      "start/index.html", f'<section class="heroplain"><h1>Where would you like to start?</h1><p class="lede">Choose what is closest to your situation.</p></section><ul id="list" style="margin-top:24px">{cards}</ul>',
       crumbs([("Home", ""), ("Start here", "start/index.html")]), 1)
 add("start/index.html", "0.8")
 
@@ -243,6 +243,22 @@ for fx, label in FOCUS.items():
                    'You can <a href="../index.html">search all resources</a> or tell us about a source at ' + f'<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>.</p></section>')
     body = (f'<section class="heroplain"><p><a href="index.html">All communities</a></p><h1>Autism resources for {e(label)}</h1>'
             f'<p class="lede">Links to organizations and information made by or for {e(label.lower())}, from selected public sources.</p></section>{listing}'
+            '<p style="margin-top:24px">Community tags are new and have not been reviewed by community advisors. <a href="../privacy.html#tags">How tags work</a>.</p>')
+    shell(f"Autism resources for {label} | {NAME}", f"Links to selected public autism resources for {label}, collected from health agencies, universities and nonprofits.",
+          f"regions/{code}.html", body, crumbs([("Home", ""), (label, f"regions/{code}.html")]), 1)
+    add(f"regions/{code}.html", "0.6")
+
+# ---------------------------------------------------------------- communities
+COUNTS = {fx: len([r for r in DATA if fx in r.get("focus", [])]) for fx in FOCUS}
+for fx, label in FOCUS.items():
+    rs = [r for r in DATA if fx in r.get("focus", [])]
+    if rs:
+        listing = f'<h2 style="margin-top:28px">{len(rs)} {"resource" if len(rs) == 1 else "resources"}</h2>{resource_list(rs)}'
+    else:
+        listing = ('<section class="card" style="margin-top:20px"><h2>No resources yet</h2><p>We have not tagged any sources for this community yet, and we are adding them. '
+                   'You can <a href="../index.html">search all resources</a> or tell us about a source at ' + f'<a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>.</p></section>')
+    body = (f'<section class="heroplain"><p><a href="index.html">All communities</a></p><h1>Autism resources for {e(label)}</h1>'
+            f'<p class="lede">Links to organizations and information made by or for {e(label.lower())}, from selected public sources.</p></section>{listing}'
             '<p style="margin-top:24px">The project team assigns community tags by hand to sources made by or for a community, and the crawler also adds a tag to a single page when its title, web address or description names that community. Tags have not yet been reviewed by community advisors. '
             'Spectrum Hub does not independently verify or endorse these sources, and they are not clinically validated or medical advice.</p>')
     shell(f"Autism resources for {label} | {NAME}", f"Links to autism resources made by or for {label.lower()}, from selected public sources.", f"community/{fx}.html", body,
@@ -252,9 +268,7 @@ for fx, label in FOCUS.items():
 rows_ = "".join(f'<li class="item"><h3><a href="{fx}.html">{e(lb)}</a></h3><p class="meta">{COUNTS[fx]} {"resource" if COUNTS[fx] == 1 else "resources"} tagged so far</p></li>' for fx, lb in FOCUS.items())
 comm_body = (f'<section class="heroplain"><h1>Resources by community</h1><p class="lede">Find links to autism resources made by or for specific communities.</p></section>'
     '<section class="card" style="margin-top:20px"><h2>How this works</h2>'
-    '<p>A community focus tag marks a source that is made by, or serves, a specific community. The project team assigns these tags by hand to sources made by or for a community, and the crawler also adds a tag to a single page when its title, web address or description names that community. '
-    'They are new and still being added, and they have not yet been reviewed by community advisors, so please treat the list as a starting point and not a complete directory.</p>'
-    '<p>Spectrum Hub collects and sorts links from selected public sources. It does not independently verify, review or endorse them, and they are not clinically validated.</p>'
+    '<p>A community focus tag marks a source that is made by, or serves, a specific community. Tags are new and still being added, so treat each list as a starting point. <a href="../privacy.html#tags">How tags work</a>.</p>'
     '<h2>Places we are adding sources for</h2><p>Ghana and South Africa are available as place filters on the <a href="../index.html">main search</a>. Where no source is specific to a place yet, the search says so and shows resources that apply anywhere.</p>'
     '<h2>Finding resources and talking with people</h2><p>Finding community-focused resources is available now. A moderated peer community, where people talk with each other, is a future possibility and is not available. '
     'Ari, the AI companion, is a computer program and not a community of people.</p></section>'
@@ -288,7 +302,7 @@ about = f"""<section class="heroplain"><h1>About {e(NAME)}</h1>
 <h2>Finding resources and talking with people</h2>
 <p>Finding resources, including by region and community focus, is available now. A moderated peer community, where people talk with each other, is a future possibility and is not available. Ari, the AI companion, is a computer program and not a community of people.</p>
 <h2>What it is not</h2>
-<p>It does not give medical advice, diagnose anyone or replace a health professional. It does not independently verify, review or endorse the sites it links to, and their content is not clinically validated. The AI companion, Ari, is a computer program, not a person, therapist or doctor.</p>
+<p>It gives no medical advice and does not verify the sites it links to. Ari, the AI companion, is a computer program, not a person, therapist or doctor. Full details are in <a href="privacy.html#limits">Privacy and safety</a>.</p>
 <h2>Get in touch</h2>
 <p>Questions, corrections, suggestions for sources, or a request to stop SpectrumHubBot visiting your site: <a href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>. Autistic people and caregivers who can tell us what would make this easier to use are especially welcome.</p>
 </section>"""
@@ -311,6 +325,10 @@ priv = f"""<section class="heroplain"><h1>Privacy and safety</h1>
 <section class="card" style="margin-top:20px">
 <h2>If you need urgent help</h2>
 <p>This site is not an emergency service. In the US, call or text 988 (Suicide &amp; Crisis Lifeline), or call 911. Elsewhere, contact your local emergency number.</p>
+<h2 id="limits">What this site is and is not</h2>
+<p>It collects links from selected public sources. It does not independently verify, review or endorse them, and their content is not clinically validated. It gives no medical advice, does not diagnose anyone and does not replace a health professional, so please talk to a qualified professional about decisions for you or someone you care for. Labels such as “Government” or “Nonprofit” say who runs a source, not that the information is accurate or right for you.</p>
+<h2 id="tags">How community tags work</h2>
+<p>The project team assigns community tags by hand to sources made by or for a community, and the crawler also adds a tag to a single page when its title, web address or description names that community. Tags are new, still being added, and not yet reviewed by community advisors, so treat each list as a starting point and not a complete directory.</p>
 <h2>What this site does not do</h2>
 <p>{top_line}</p>
 {count_block}
@@ -326,8 +344,9 @@ priv = f"""<section class="heroplain"><h1>Privacy and safety</h1>
 <h2>The AI companion (Ari)</h2>
 <p>When you send a message to Ari, the text is sent to a server run for this project and then to Claude, an AI model from Anthropic, to write a reply. This page does not store your messages, and the project’s server is set up not to log them. Anthropic processes them under its own privacy policy. Please do not share anything you would not want an AI service to process, such as full names, addresses or medical record details. If you use voice input, your browser’s speech service may send your audio to its provider. Messages that mention self-harm, abuse or immediate danger get a fixed safety message and are not sent to the AI.</p>
 <p>The companion is meant for adults. If you are under 18, please do not use it without a trusted adult. It can make mistakes, so check anything important with a qualified professional.</p>
-<h2>The map</h2>
-<p>The Map page works without an account and this site saves nothing you type. To find a place, the text you enter is sent to OpenStreetMap’s Nominatim search service, and the map pictures are loaded from OpenStreetMap’s servers, so OpenStreetMap receives your address and what you searched. To look for more places, the area you searched, rounded to about 1 km, is also sent to the Overpass API, a public service that reads OpenStreetMap data (the Overpass servers receive your address too). The button “Use my location” asks your device for its location only when you press it, and sends those coordinates to the same service to work out the country. See <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap’s privacy policy</a>.</p>
+<h2 id="map">The map</h2>
+<p>The Map page works without an account and this site saves nothing you type. To find a place, the text you enter is sent to OpenStreetMap’s Nominatim search service, and the map pictures are loaded from OpenStreetMap’s servers, so OpenStreetMap receives your address and what you searched. To look for more places, the area you searched, rounded to about 1 km, is also sent to the Overpass API, a public service that reads OpenStreetMap data (the Overpass servers receive your address too). The button “Use my location” asks your device for its location only when you press it, and sends those coordinates to the same service to work out the country. See <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">OpenStreetMap’s privacy policy</a>. The “Search other maps” links open Google Maps, Apple Maps or Bing Maps in a new tab, and that company then receives your search.</p>
+<p>Places on the map come from two sources: organizations the project team has listed, and places that volunteers have added to OpenStreetMap. Neither has been checked for quality, cost or whether it accepts new people, and a listing is not an endorsement. Pins marked approximate show the city centre, not the address, and volunteer-added places can be missing, out of date or wrong, so please confirm details with the organization. “Related” services, such as general disability services, are searched within 50 km and may not be specific to autism. OpenStreetMap is searched up to 500 km from your place (150 km if the wider lookup is slow). Names are matched in many languages, but the page itself is in English for now.</p>
 <h2>The crawler</h2>
 <p>SpectrumHubBot reads only public pages, follows each site’s robots.txt rules, waits between requests, does not visit forums or social media, and collects no personal data. Site owners can ask us to stop at the email below.</p>
 <h2>Contact</h2>
@@ -377,7 +396,7 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 <div><label for="mtype">Type of place</label>
 <select id="mtype">{_opts}</select></div>
 </div>
-<label class="mchk"><input type="checkbox" id="mrel" checked> Include related disability and developmental services (searched within 50 km, may not be specific to autism)</label>
+<label class="mchk"><input type="checkbox" id="mrel" checked> Include related disability and developmental services</label>
 </form>
 <p class="nt" id="mcount" style="margin:8px 0 0"></p>
 <p id="mstat" role="status" aria-live="polite" style="margin:8px 0 0"></p>
@@ -387,10 +406,7 @@ map_body = MAPCSS + f"""<section class="heroplain"><h1>Find autism resources nea
 <section aria-labelledby="mhead"><h2 id="mhead" tabindex="-1">Results</h2><div id="mres"><p class="nt">Search for a place to see the closest listings. Until then, every pin on the map is a listed place.</p></div></section>
 <div class="mmapcol"><div id="mapview" role="region" aria-label="Map of listed places. The same places are listed as text in the results."></div></div>
 </div>
-<section class="card" style="margin-top:16px"><h2>Before you search</h2>
-<p>Your search text goes to OpenStreetMap’s Nominatim service, and the map pictures come from OpenStreetMap, so they receive your address and what you typed. To find more places, the searched area (rounded to about 1 km) is sent to Overpass, a public service that reads OpenStreetMap data. This site stores nothing. “Use my location” runs only when you press it. <a href="privacy.html">Read more</a>.</p>
-<p>Places that come from OpenStreetMap are added by volunteers, so they can be missing, out of date or wrong, and this project has not checked them. OpenStreetMap is searched up to 500 km from your place (150 km if the wider lookup is slow), even if you pick a longer distance. Names are matched in many languages, but the page itself is only in English for now. Please confirm details with the organization.</p>
-<p>A listing is not an endorsement and has not been checked for quality, cost or whether it accepts new people. Pins marked approximate show the city centre, not the address. Please confirm details with the organization.</p>
+<section class="card" style="margin-top:16px"><p class="nt">Your search goes to OpenStreetMap services and is not saved here. Listings are not checked or endorsed, and pins can be approximate. <a href="privacy.html#map">Details in Privacy and safety</a>.</p>
 <h2>Know a place that should be here?</h2>
 <p>Resource centers, clinics, support groups, book clubs and social spaces are all welcome, in any country. <a href="{_mail}">Email a suggestion</a> with the name, city, country and website. A person on the team reads each one before it is added.</p></section>
 <script src="vendor/leaflet/leaflet.js"></script>

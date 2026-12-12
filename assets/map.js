@@ -173,6 +173,8 @@
   function card(x) {
     var p = x.p, meta = [TYPES[p.type] || 'Organization'];
     if (p.city) meta.push(p.city);
+    if (p.related) meta.push('Related service');
+    if (p.osm) meta.push('OpenStreetMap');
     meta.push(dist(x.d) + ' away');
     var li = el('li', {'class': 'mitem'}, [
       el('h4', {}, [el('a', {href: p.url || p.osmUrl, target: '_blank', rel: 'noopener noreferrer', text: p.name})]),
@@ -182,10 +184,7 @@
     if (p.osm) {
       if (p.address) li.appendChild(el('p', {text: p.address}));
       if (p.phone) li.appendChild(el('p', {text: 'Phone: ' + p.phone}));
-      if (p.related) li.appendChild(el('p', {'class': 'nt', text: 'Related service. It may not be specific to autism.'}));
-      li.appendChild(el('p', {'class': 'nt'}, ['Community-mapped on OpenStreetMap, so it may be out of date. Confirm before you go. ', el('a', {href: p.osmUrl, target: '_blank', rel: 'noopener noreferrer', text: 'View on OpenStreetMap'})]));
-    } else if (p.precision === 'city' || p.precision === 'area') {
-      li.appendChild(el('p', {'class': 'nt', text: 'Pin is approximate. Check the website for the address.'}));
+      li.appendChild(el('p', {}, [el('a', {href: p.osmUrl, target: '_blank', rel: 'noopener noreferrer', text: 'View on OpenStreetMap'})]));
     }
     return li;
   }
@@ -239,6 +238,12 @@
     if (!within.length && !country.length && s.osmState === 'done' && R >= 300) {
       results.appendChild(el('p', {'class': 'card', text: 'No places are listed for this area yet. That is a gap in the data, not a sign that none exist. Try the main search and country pages for national and online resources.'}));
     }
+    var where = s.label === 'your location' ? s.lat.toFixed(4) + ',' + s.lon.toFixed(4) : s.label, qs = 'autism services near ' + where;
+    function ext(href, text) { return el('a', {href: href, target: '_blank', rel: 'noopener noreferrer', text: text}); }
+    results.appendChild(el('p', {}, ['Not enough here? Search other maps: ',
+      ext('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(qs), 'Google Maps'), ' · ',
+      ext('https://maps.apple.com/?q=' + encodeURIComponent('autism services') + '&sll=' + s.lat + ',' + s.lon, 'Apple Maps'), ' · ',
+      ext('https://www.bing.com/maps?q=' + encodeURIComponent(qs), 'Bing Maps'), '. Confirm details with the organization. ', el('a', {href: 'privacy.html#map', text: 'More in Privacy and safety'}), '.']));
     results.appendChild(el('p', {'class': 'nt'}, ['Missing a place? Add it on ', el('a', {href: 'https://www.openstreetmap.org/', target: '_blank', rel: 'noopener noreferrer', text: 'OpenStreetMap'}), ' and it can appear here, or email us using the link below. ', el('a', {href: 'index.html', text: 'Search all resources'}), ' · ', el('a', {href: 'regions/index.html', text: 'Browse by country'})]));
 
     if (!fromOsm || !here) {

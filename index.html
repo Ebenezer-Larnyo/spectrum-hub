@@ -146,7 +146,7 @@ button.sw{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%}but
       <h1>What do you need help with today?</h1>
       <p class="lede">Pick a topic. We collect links from selected public sources in one calm place, so you don’t have to search them one by one. You can also filter by where you live and by community focus, such as resources made by or for Black communities.</p>
     </div><svg class="art" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="610" cy="90" r="70" style="fill:var(--sun);opacity:.25"/><circle cx="610" cy="90" r="40" style="fill:var(--sun)"/><g class="drift" style="fill:var(--surface);opacity:.75"><ellipse cx="180" cy="70" rx="60" ry="14"/><ellipse cx="215" cy="58" rx="36" ry="12"/><ellipse cx="470" cy="40" rx="50" ry="11"/></g><path d="M0 190C120 140 220 150 330 185S560 200 800 150V300H0z" style="fill:var(--h1)"/><path d="M0 230C150 190 260 200 380 225S650 240 800 205V300H0z" style="fill:var(--h2)"/><path d="M0 270C160 245 300 250 430 268S690 275 800 255V300H0z" style="fill:var(--h3)"/><path d="M360 300C380 270 330 252 392 232S470 215 520 205" stroke="var(--path)" stroke-width="16" fill="none" stroke-linecap="round"/><g style="fill:var(--tree)"><circle cx="120" cy="205" r="18"/><rect x="117" y="215" width="6" height="22"/><circle cx="700" cy="196" r="22"/><rect x="697" y="208" width="6" height="26"/><circle cx="742" cy="212" r="14"/><rect x="739" y="220" width="5" height="18"/></g></svg></section>
-    <section class="card goals" aria-labelledby="gh"><h2 id="gh">Not sure where to start?</h2><p>Tell us what you are trying to do and we will suggest three small next steps. These are general ideas, not medical advice. New to the words? See the <a href="#glossary">glossary</a>.</p><div class="goalrow" id="goalrow" role="group" aria-label="What are you trying to do?"></div><div id="goalout" hidden aria-live="polite"></div></section>
+    <section class="card goals" aria-labelledby="gh"><h2 id="gh">Not sure where to start?</h2><p>Tell us what you are trying to do and we will suggest three small next steps. New to the words? See the <a href="#glossary">glossary</a>.</p><div class="goalrow" id="goalrow" role="group" aria-label="What are you trying to do?"></div><div id="goalout" hidden aria-live="polite"></div></section>
     <ol class="steps" aria-label="How this page works" style="margin-top:22px"><li>Choose a topic</li><li>Narrow it down if you like</li><li>Read the list. Nothing opens until you click</li></ol>
     <ul class="needs" id="needs" aria-label="Topics"></ul>
 
@@ -160,7 +160,7 @@ button.sw{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%}but
     <label class="chk"><input type="checkbox" id="trusted"> Government and university sources only</label>
   </form>
 
-  <p class="nt" style="margin:6px 0 0;max-width:72ch;font-size:.92rem">“Where are you?” and “Community focus” narrow the list. A community focus tag marks a source made by or for a specific community. The project team assigns these tags by hand to sources made by or for a community, and the crawler also tags a single page when its title, address or description names that community. Tags are new and still being added, and they have not yet been reviewed by community advisors. <a href="community/index.html">See what is available</a>.</p>
+  <p class="nt" style="margin:6px 0 0;max-width:72ch;font-size:.92rem">“Where are you?” and “Community focus” narrow the list. Tags are new and not yet reviewed by community advisors. <a href="privacy.html#tags">How tags work</a>. <a href="community/index.html">See what is available</a>.</p>
   <h2 class="vh" id="results">Results</h2>
   <p id="count" aria-live="polite"></p>
   <p id="note" class="nt" style="margin:0 0 10px;font-size:.95rem" aria-live="polite"></p>
@@ -740,7 +740,7 @@ function setMode(m,fromMem){
   cs.mode=m;if(!fromMem)remember('mode',m);
   [].forEach.call(document.querySelectorAll('input[name=who]'),function(r){r.checked=r.value===m});
   $('log').innerHTML='';cs.hist=[];
-  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I can listen, talk things through, and point you to resources from the Hub. I’m not a person, a therapist or a doctor. What would you like to talk about? There is no rush.');
+  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I can listen, talk things through, and point you to resources from the Hub. What would you like to talk about? There is no rush.');
   $('msg').disabled=false;$('msg').placeholder='Type your message to Ari';
   var q=$('quick');q.innerHTML='';QUICK[m].forEach(function(t){var b=document.createElement('button');b.className='pref';b.type='button';b.textContent=t;b.onclick=function(){send(t)};q.appendChild(b)});
 }
@@ -765,6 +765,15 @@ async function getSample(){
   if(!sp&&ENDPOINT)sp={json:async function(p){var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p})});if(!r.ok)throw new Error('http '+r.status);return await r.json()}};
   return sp;
 }
+function cleanReply(t){
+  var s=String(t==null?'':t).trim();
+  if(/^```/.test(s)||/^\{[\s\S]*"reply"/.test(s)){  // the raw JSON leaked into the text, so pull the reply out of it
+    s=s.replace(/^```(?:json)?\s*|\s*```$/g,'');
+    try{var o=JSON.parse(s);if(o&&typeof o.reply==='string')s=o.reply}
+    catch(e){var m=s.match(/"reply"\s*:\s*"((?:[^"\\]|\\[\s\S])*)/);if(m){try{s=JSON.parse('"'+m[1]+'"')}catch(e2){s=m[1]}}}
+  }
+  return s.replace(/\\r\\n|\\n|\\r/g,'\n').replace(/\\t/g,' ').replace(/\\"/g,'"').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
 async function send(text){
   text=(text||'').trim();if(!text||cs.busy)return;if(!cs.mode)setMode('both');
   add('me',text);$('msg').value='';
@@ -774,7 +783,7 @@ async function send(text){
   cs.busy=true;status('Thinking. Take your time.');
   try{
     var res=top(text),out=await ss.json(prompt(text,res),{cache:false,modelTier:'quick'});
-    var reply=(out&&out.reply)?String(out.reply):'I’m sorry, I couldn’t put that into words. Could you say it another way?';
+    var reply=cleanReply(out&&out.reply)||'I’m sorry, I couldn’t put that into words. Could you say it another way?';
     var picks=((out&&out.resources)||[]).filter(function(i){return Number.isInteger(i)&&res[i]}).map(function(i){return res[i]});
     add('bot',reply,picks);speak(reply);
   }catch(e){
@@ -840,7 +849,7 @@ if(memOn()){
 }
 buildNeeds();apply();render();avatar();buildAvForm();setChannel(cs.channel,true);renderMem();route();
 function intro(){
-  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. I’m not a person, a therapist or a doctor. Who is here today? You can choose above, or just start typing. There is no rush.');
+  add('bot','Hi, I’m Ari, an AI companion on Spectrum Hub. Who is here today? You can choose above, or just start typing. There is no rush.');
   var q=$('quick');q.innerHTML='';QUICK.both.forEach(function(t){var b=document.createElement('button');b.className='pref';b.type='button';b.textContent=t;b.onclick=function(){send(t)};q.appendChild(b)});
 }
 if(memOn()&&mem.mode)setMode(mem.mode,true);else intro();
