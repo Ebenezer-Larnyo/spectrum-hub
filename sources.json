@@ -155,6 +155,8 @@
   "name": "Autism Speaks",
   "tier": "nonprofit",
   "seeds": [
+   "https://www.autismspeaks.org/family-services/resource-library/assistive-technology",
+   "https://autismspeaks.org/autism-apps",
    "https://www.autismspeaks.org/blog/how-spanish-resources-help-bilingual-families-autism-community",
    "https://www.autismspeaks.org/profile/meet-adriana-and-adan-m",
    "https://www.autismspeaks.org/news/new-autism-spectrum-news-facing-stigma-finding-support",
@@ -162,7 +164,8 @@
    "https://www.autismspeaks.org"
   ],
   "allow": [
-   "https://www.autismspeaks.org"
+   "https://www.autismspeaks.org",
+   "https://autismspeaks.org"
   ],
   "audience": [
    "caregivers"
@@ -379,6 +382,103 @@
    "daily"
   ],
   "max_pages": 60,
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "trusted_topic": true
+ },
+ {
+  "name": "Indiana Resource Center for Autism",
+  "tier": "academic",
+  "seeds": [
+   "https://www.iidc.indiana.edu/irca/",
+   "https://www.iidc.indiana.edu/pages/the-augmentative-alternative-communication-spectrum",
+   "https://www.iidc.indiana.edu/irca/articles/aac-website-resource-list.html"
+  ],
+  "allow": [
+   "https://www.iidc.indiana.edu"
+  ],
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech",
+   "daily",
+   "local"
+  ],
+  "max_pages": 50,
+  "regions": [
+   "us"
+  ],
+  "focus": []
+ },
+ {
+  "name": "AFIRM, UNC Frank Porter Graham Child Development Institute",
+  "tier": "academic",
+  "seeds": [
+   "https://afirm.fpg.unc.edu/"
+  ],
+  "allow": [
+   "https://afirm.fpg.unc.edu"
+  ],
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "care",
+   "tech"
+  ],
+  "max_pages": 40,
+  "regions": [
+   "us"
+  ],
+  "focus": []
+ },
+ {
+  "name": "Sherlock Center on Disabilities, Rhode Island College",
+  "tier": "academic",
+  "seeds": [
+   "https://sherlockcenter.ric.edu/services-projects/technology/online-technology-resources"
+  ],
+  "allow": [
+   "https://sherlockcenter.ric.edu/services-projects/technology"
+  ],
+  "audience": [
+   "caregivers",
+   "professionals"
+  ],
+  "cats": [
+   "tech"
+  ],
+  "max_pages": 10,
+  "regions": [
+   "us"
+  ],
+  "focus": [],
+  "trusted_topic": true
+ },
+ {
+  "name": "Association of University Centers on Disabilities",
+  "tier": "nonprofit",
+  "seeds": [
+   "https://www.aucd.org/directory-center-list?type=UCEDD",
+   "https://www.aucd.org/directory-center-list"
+  ],
+  "allow": [
+   "https://www.aucd.org/directory-center-list"
+  ],
+  "audience": [
+   "caregivers",
+   "adults",
+   "professionals"
+  ],
+  "cats": [
+   "local"
+  ],
+  "max_pages": 8,
   "regions": [
    "us"
   ],

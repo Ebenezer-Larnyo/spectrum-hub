@@ -24,10 +24,10 @@ CATS = {  # needs, aligned with the themes in Larnyo et al. (2024)
     "care": ["therap", "treatment", "intervention", "speech", "occupational", "medication"],
     "caregivers": ["caregiver", "parent", "famil", "respite", "sibling"],
     "mental": ["anxiety", "depress", "mental health", "sleep", "gastro", "co-occurring"],
-    "tech": ["assistive", "technology", "wearable", "communication device", "aac", " app "],
+    "tech": ["assistive tech", "augmentative", "aac", "speech-generating", "communication device", "communication app", "visual schedule", "visual support", "text-to-speech", "speech-to-text", "wearable", "noise-cancelling", "noise cancelling", " apps ", "app for", "apps for", "ipad", "tablet", "software", "telehealth", "telepractice", "virtual reality", "robot"],
     "advocacy": ["advocacy", "self-advocate", "stigma", "acceptance", "rights", "neurodiversity"],
     "daily": ["routine", "school", "employment", "transition", "sensory", "daily living", "covid"],
-    "local": ["find a provider", "directory", "near you", "locator", "state resources", "clinic"],
+    "local": ["find a provider", "find services", "find support", "find a clinic", "directory", "near you", "locator", "state resources", "regional center", "early intervention program", "helpline", "support group", "local chapter", "affiliate", "resource guide", "services in your"],
 }
 AUD = {
     "adults": ["autistic adult", "adults with autism", "self-advocate", "adulthood"],
@@ -35,6 +35,8 @@ AUD = {
     "professionals": ["clinician", "provider", "professional", "educator", "researcher"],
 }
 _robots = {}
+SKIP_PATH = re.compile(r"/(author|authors|tag|tags|donate|donation|give|ways-to-give|team|our-team|staff|careers?|jobs|privacy|terms|cookie|login|cart|election|press-releases?|capitol-connection|newsletter)(/|$)|-author-at-|/page/\d+", re.I)
+SKIP_TITLE = re.compile(r"(, author at |^donate\b|^our team\b|^careers?\b|^privacy|^terms\b|\bcapitol connection\b|ways to give|employer match)", re.I)
 
 
 def norm(u):
@@ -98,10 +100,13 @@ def page_focus(*texts):
     return [k for k, rx in FOCUS_RX.items() if re.search(rx, blob)]
 
 
+FLOORS = {"tech": 2, "local": 2}  # topics that few pages are mainly about get a lower bar
+
+
 def tags(table, text, title, floor, n):
     low, tl = text.lower(), title.lower()
     sc = {k: sum(low.count(w) for w in ws) + 3 * sum(tl.count(w) for w in ws) for k, ws in table.items()}
-    return [k for k in sorted(sc, key=sc.get, reverse=True)[:n] if sc[k] >= floor]
+    return [k for k in sorted(sc, key=sc.get, reverse=True)[:n] if sc[k] >= (FLOORS.get(k, floor) if table is CATS else floor)]
 
 
 def crawl(src, max_pages, delay):
@@ -131,6 +136,8 @@ def crawl(src, max_pages, delay):
             q.append(urljoin(url, a["href"]))
         if not title or (not src.get("trusted_topic") and text.lower().count("autis") < 2):
             continue  # keep the crawl on topic
+        if SKIP_PATH.search(urlparse(url).path) or SKIP_TITLE.search(title):
+            continue  # not a resource: author archive, donation page, staff list, newsletter
         by_page = page_focus(title, url, desc)
         listed = list(src.get("focus", []))
         if src.get("focus_match"):  # tag only pages whose own text names the community

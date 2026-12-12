@@ -12,8 +12,9 @@
   var REVERSE = GEO.replace(/\/search\/?$/, '/reverse');
   var OVERPASS = (box.getAttribute('data-overpass') || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
   // the word for autism in many languages, so places mapped under local names are found too
-  var AUTISM = 'autis|autiz|autyz|asperger|neurodiver|otizm|аутизм|аутист|自闭|自閉|孤独症|孤獨症|자폐|التوحد|توحد|ออทิสติก|tự kỷ|ऑटिज|ऑटिस्म|אוטיזם|αυτισμ|usonji';
-  var AUTISM_RX = new RegExp(AUTISM, 'i');
+  var LATIN = 'autis|autiz|autyz|asperger|neurodiver|otizm|usonji';
+  var OTHER = 'аутизм|аутист|自闭|自閉|孤独症|孤獨症|자폐|التوحد|توحد|ออทิสติก|tự kỷ|ऑटिज|ऑटिस्म|אוטיזם|αυτισμ';
+  var AUTISM_RX = new RegExp(LATIN + '|' + OTHER, 'i');
   var TYPES = {organization: 'Organization', clinic: 'Clinic or center', support: 'Support group', social: 'Social space or club', school: 'School or program'};
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
@@ -76,15 +77,20 @@
       var a = words(p.name); return words(o.name).some(function (w) { return a.indexOf(w) > -1; });
     });
   }
-  function query(r, lat, lon) {
-    var a = '(around:' + (r * 1000) + ',' + lat + ',' + lon + ')', b = '(around:' + (Math.min(r, 50) * 1000) + ',' + lat + ',' + lon + ')';
-    return '[out:json][timeout:25];(' +
-      'nwr["name"~"' + AUTISM + '",i]' + a + ';nwr["healthcare:speciality"~"autis",i]' + a +
-      ';nwr["social_facility:for"~"autis",i]' + a + ';nwr["description"~"' + AUTISM + '",i]' + a +
-      ';nwr["name"~"applied behavio|behaviou?r analy|developmental|special needs|special education|neurodevelopment|early intervention|disabilit",i]' + b +
-      ';nwr["social_facility:for"~"disabled|mental_health|learning|intellectual",i]' + b +
-      ';nwr["healthcare:speciality"~"developmental",i]' + b + ';nwr["school:for"~"special|disabled|autis",i]' + b +
-      ';);out center tags 200;';
+  function around(r, lat, lon) { return '(around:' + (r * 1000) + ',' + lat + ',' + lon + ')'; }
+  function wrap(body) { return '[out:json][timeout:25];(' + body + ');out center tags 200;'; }
+  function qLatin(r, lat, lon) {
+    var a = around(r, lat, lon);
+    return wrap('nwr["name"~"' + LATIN + '",i]' + a + ';nwr["healthcare:speciality"~"autis",i]' + a + ';nwr["social_facility:for"~"autis",i]' + a + ';nwr["description"~"autis",i]' + a + ';');
+  }
+  function qOther(r, lat, lon) {
+    var a = around(r, lat, lon);
+    return wrap('nwr["name"~"' + OTHER + '",i]' + a + ';nwr["description"~"' + OTHER + '",i]' + a + ';');
+  }
+  function qRelated(r, lat, lon) {
+    var b = around(Math.min(r, 50), lat, lon);
+    return wrap('nwr["name"~"applied behavio|behaviou?r analy|developmental|special needs|special education|neurodevelopment|early intervention|disabilit",i]' + b +
+      ';nwr["social_facility:for"~"disabled|mental_health|learning|intellectual",i]' + b + ';nwr["healthcare:speciality"~"developmental",i]' + b + ';nwr["school:for"~"special|disabled|autis",i]' + b + ';');
   }
   function overpass(q, i) {
     if (i >= OVERPASS.length) return Promise.reject(new Error('no overpass'));
@@ -93,19 +99,54 @@
       clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json();
     }).catch(function () { clearTimeout(t); return overpass(q, i + 1); });
   }
+  // Nominatim can also search OpenStreetMap by name inside a box. It is a second route to the same data, used when Overpass finds nothing or fails.
+  function fromNominatim(r) {
+    var ex = r.extratags || {}, name = r.name || String(r.display_name).split(',')[0];
+    var cat = r.category || '';
+    if (!AUTISM_RX.test(name) || /^(highway|place|boundary|natural|landuse|waterway|railway)$/.test(cat)) return null;  // skip streets and areas that merely carry the word
+    return {name: name, type: (cat === 'healthcare' || cat === 'amenity') ? 'clinic' : 'organization', lat: +r.lat, lon: +r.lon, osm: true, related: false,
+      url: safeUrl(ex.website || ex['contact:website']), osmUrl: 'https://www.openstreetmap.org/' + r.osm_type + '/' + r.osm_id,
+      address: String(r.display_name).split(',').slice(1, 4).join(',').trim(), phone: String(ex.phone || ex['contact:phone'] || '').slice(0, 40)};
+  }
+  function nominatim(s, rKm, terms, token, acc) {
+    var dLat = rKm / 111, dLon = rKm / (111 * Math.max(0.2, Math.cos(s.lat * Math.PI / 180)));
+    var box = [s.lon - dLon, s.lat + dLat, s.lon + dLon, s.lat - dLat].map(function (x) { return x.toFixed(3); }).join(',');
+    var chain = Promise.resolve();
+    terms.forEach(function (term) {
+      chain = chain.then(function () {
+        if (token !== seq) return null;
+        return new Promise(function (ok) { setTimeout(ok, 1100); }).then(function () {  // Nominatim asks for at most one request per second
+          return get(GEO + '?format=jsonv2&limit=40&extratags=1&bounded=1&viewbox=' + box + '&q=' + encodeURIComponent(term));
+        }).then(function (list) { list.forEach(function (r) { var p = fromNominatim(r); if (p) acc(p); }); }, function () {});
+      });
+    });
+    return chain;
+  }
+
   function findOsm(s, token) {
     var lat = Math.round(s.lat * 100) / 100, lon = Math.round(s.lon * 100) / 100;  // about 1 km
     function run(r) {
-      s.osmState = 'loading'; s.osmKm = r;
-      overpass(query(r, lat, lon), 0).then(function (d) {
-        var seen = {}, out = [];
-        (d.elements || []).forEach(function (e) { var p = fromOsm(e); if (p && !seen[p.name + p.lat] && !duplicate(p)) { seen[p.name + p.lat] = 1; out.push(p); } });
+      s.osmState = 'loading'; s.osmKm = r; s.osm = []; s.errors = 0; s.sent = 0;
+      var seen = {};
+      function add(p) { if (p && !seen[p.name + p.lat] && !duplicate(p)) { seen[p.name + p.lat] = 1; s.osm.push(p); } }
+      function step(q) {
+        if (token !== seq) return Promise.resolve();
+        s.sent++;
+        return overpass(q, 0).then(function (d) { (d.elements || []).forEach(function (e) { add(fromOsm(e)); }); if (token === seq) render(true); },
+          function () { s.errors++; });
+      }
+      step(qLatin(r, lat, lon)).then(function () { return step(qOther(r, lat, lon)); }).then(function () { return step(qRelated(r, lat, lon)); }).then(function () {
         if (token !== seq) return;
-        s.osm = out; s.osmState = 'done'; render(true);
-      }, function () {
+        var found = s.osm.filter(function (p) { return !p.related; }).length;
+        if (found === 0) return nominatim(s, Math.min(r, 100), ['autism', 'autisme', 'autismo'], token, add);
+      }).then(function () {
         if (token !== seq) return;
-        if (r > 150) { run(150); return; }  // a very wide lookup can time out, so fall back to a smaller area
-        s.osm = []; s.osmState = 'failed'; s.osmKm = 0; render(true);
+        if (s.errors === s.sent && !s.osm.length && r > 150) { run(150); return; }  // a very wide lookup can time out, so retry smaller
+        var auto = s.osm.filter(function (p) { return !p.related; }).length, rel = s.osm.length - auto;
+        s.osmState = (s.errors === s.sent && !s.osm.length) ? 'failed' : 'done';
+        s.osmNote = s.osmState === 'failed' ? 'The OpenStreetMap servers did not answer just now, so only places the team has listed are shown. Please try again in a minute.'
+          : 'OpenStreetMap check: ' + auto + ' autism-specific and ' + rel + ' related place' + (rel === 1 ? '' : 's') + ' found within ' + Math.round(r) + ' km' + (s.errors ? ' (part of the lookup did not answer, so there may be more)' : '') + '.';
+        render(true);
       });
     }
     run(osmKm());
@@ -188,7 +229,7 @@
       results.appendChild(el('p', {}, ['Only ' + within.length + ' found. ', wb]));
     }
     if (s.osmState === 'loading') results.appendChild(el('p', {'class': 'nt', text: 'Checking OpenStreetMap for more places nearby…'}));
-    if (s.osmState === 'failed') results.appendChild(el('p', {'class': 'nt', text: 'Community map data could not be loaded just now, so only places the team has listed are shown.'}));
+    if (s.osmNote && s.osmState !== 'loading') results.appendChild(el('p', {'class': 'nt', text: s.osmNote}));
     if (country.length) results.appendChild(countryGroup(country));
     else {
       var anywhere = places.filter(function (p) { return p.scope === 'global' && typeOk(p); });

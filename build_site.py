@@ -186,7 +186,8 @@ for i, label, rs in topics:
     goals = [g for g in CONTENT["goals"] if g["need"] == i]
     gl = "".join(f'<li><a href="../start/{g["id"]}.html">{e(g["label"])}</a></li>' for g in goals)
     body = (f'<section class="heroplain"><p><a href="index.html">All topics</a></p><h1>{e(label)}: autism resources</h1><p class="lede">{e(intro)}</p></section>'
-            f'<h2 style="margin-top:28px">{len(rs)} {"resource" if len(rs) == 1 else "resources"}</h2>{resource_list(rs)}'
+            + (f'<section class="card" style="margin-top:24px"><h2>Find places near you</h2><p>Type a city, town or postcode anywhere in the world and choose how close you want the results to be.</p><p><a href="../map.html">Open the resource map</a></p></section>' if i == "local" else "")
+            + f'<h2 style="margin-top:28px">{len(rs)} {"resource" if len(rs) == 1 else "resources"}</h2>{resource_list(rs)}'
             + (f'<section class="card" style="margin-top:24px"><h2>Not sure where to start?</h2><ul>{gl}</ul></section>' if goals else "")
             + '<p style="margin-top:24px">These links lead to other websites and are not medical advice. <a href="../glossary.html">New to the words? See the glossary.</a></p>')
     shell(f"{label}: autism resources | {NAME}", f"{intro[:150].rstrip()} Links from selected public sources, collected in one place.".replace("  ", " ")[:300],
