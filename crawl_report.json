@@ -1,6 +1,6 @@
 {
- "date": "2026-12-18",
- "total": 291,
+ "date": "2026-12-19",
+ "total": 283,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 46,
+   "pages": 44,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 17,
+   "pages": 11,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 21,
+  "black": 15,
   "latino": 6,
   "asian": 5,
   "indigenous": 2,
