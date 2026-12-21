@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20",
- "total": 283,
+ "date": "2026-12-21",
+ "total": 292,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 45,
+   "pages": 46,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 13,
+   "pages": 18,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -67,7 +67,7 @@
    "robots": "ok"
   },
   "Indiana Resource Center for Autism": {
-   "pages": 21,
+   "pages": 24,
    "robots": "ok"
   },
   "AFIRM, UNC Frank Porter Graham Child Development Institute": {
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 17,
+  "black": 22,
   "latino": 6,
   "asian": 5,
   "indigenous": 2,
