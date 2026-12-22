@@ -1,6 +1,6 @@
 {
- "date": "2026-12-21",
- "total": 292,
+ "date": "2026-12-22",
+ "total": 281,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 18,
+   "pages": 7,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 22,
+  "black": 11,
   "latino": 6,
   "asian": 5,
   "indigenous": 2,
