@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "total": 281,
+ "date": "2026-12-23",
+ "total": 284,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 46,
+   "pages": 47,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 7,
+   "pages": 18,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -47,12 +47,12 @@
    "robots": "robots.txt returned HTTP 500, skipped to be safe"
   },
   "Autism South Africa": {
-   "pages": 6,
-   "robots": "ok"
+   "pages": 0,
+   "robots": "robots.txt fetch failed (ConnectTimeout), skipped to be safe"
   },
   "Autism Western Cape": {
-   "pages": 3,
-   "robots": "ok"
+   "pages": 0,
+   "robots": "robots.txt fetch failed (ConnectTimeout), skipped to be safe"
   },
   "The Color of Autism Foundation": {
    "pages": 1,
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 11,
+  "black": 22,
   "latino": 6,
   "asian": 5,
   "indigenous": 2,
