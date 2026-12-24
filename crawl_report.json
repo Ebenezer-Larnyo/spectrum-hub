@@ -1,6 +1,6 @@
 {
- "date": "2026-12-23",
- "total": 284,
+ "date": "2026-12-24",
+ "total": 281,
  "sources": {
   "CDC": {
    "pages": 40,
@@ -27,7 +27,7 @@
    "robots": "ok"
   },
   "Autism Society of America": {
-   "pages": 47,
+   "pages": 45,
    "robots": "ok"
   },
   "Autism Speaks": {
@@ -39,7 +39,7 @@
    "robots": "ok"
   },
   "Autism in Black": {
-   "pages": 18,
+   "pages": 9,
    "robots": "ok"
   },
   "Autism Awareness Care and Training": {
@@ -47,12 +47,12 @@
    "robots": "robots.txt returned HTTP 500, skipped to be safe"
   },
   "Autism South Africa": {
-   "pages": 0,
-   "robots": "robots.txt fetch failed (ConnectTimeout), skipped to be safe"
+   "pages": 6,
+   "robots": "ok"
   },
   "Autism Western Cape": {
-   "pages": 0,
-   "robots": "robots.txt fetch failed (ConnectTimeout), skipped to be safe"
+   "pages": 3,
+   "robots": "ok"
   },
   "The Color of Autism Foundation": {
    "pages": 1,
@@ -67,7 +67,7 @@
    "robots": "ok"
   },
   "Indiana Resource Center for Autism": {
-   "pages": 24,
+   "pages": 23,
    "robots": "ok"
   },
   "AFIRM, UNC Frank Porter Graham Child Development Institute": {
@@ -84,7 +84,7 @@
   }
  },
  "by_focus": {
-  "black": 22,
+  "black": 13,
   "latino": 6,
   "asian": 5,
   "indigenous": 2,
